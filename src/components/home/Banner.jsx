@@ -15,7 +15,7 @@ export const Banner = () => {
       className="relative bg-ink-950 pb-[60px] pt-[180px] md:pt-[240px] lg:pb-[100px] lg:pt-[340px]"
     >
       <Image
-        src="/images/banner 2.png"
+        src="/images/banner.png"
         alt=""
         fill
         priority

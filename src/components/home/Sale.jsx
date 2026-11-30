@@ -3,28 +3,28 @@ import Image from "next/image";
 
 const products = [
   {
-    img: "/images/sale1 1.png",
+    img: "/images/sale1.png",
     width: 315,
     height: 430,
     title: "Horizon Zero Dawn™ Complet...",
     studio: "Guerrilla Games",
   },
   {
-    img: "/images/sale3 1.png",
+    img: "/images/sale3.png",
     width: 315,
     height: 430,
     title: "Disciples: Liberation",
     studio: "Frima Studio",
   },
   {
-    img: "/images/sale4 1.png",
+    img: "/images/sale4.png",
     width: 315,
     height: 430,
     title: "Horizon Zero Dawn™ Complet...",
     studio: "Guerrilla Games",
   },
   {
-    img: "/images/sale5 1.png",
+    img: "/images/sale5.png",
     width: 315,
     height: 430,
     title: "Industries of Titan",

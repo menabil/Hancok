@@ -12,9 +12,9 @@ const features = [
 
 const stats = [
   { img: "/images/counter1.png", width: 110, height: 72, label: "Community Earning" },
-  { img: "/images/counter1 (1).png", width: 95, height: 72, label: "Total Member" },
-  { img: "/images/counter1 (2).png", width: 117, height: 72, label: "Streams Complete" },
-  { img: "/images/counter1 (3).png", width: 102, height: 72, label: "Total Sponsers" },
+  { img: "/images/counter2.png", width: 95, height: 72, label: "Total Member" },
+  { img: "/images/counter3.png", width: 117, height: 72, label: "Streams Complete" },
+  { img: "/images/counter4.png", width: 102, height: 72, label: "Total Sponsers" },
 ];
 
 export const About = () => {
@@ -30,7 +30,7 @@ export const About = () => {
         <div className="flex flex-col gap-[40px] pb-[50px] pt-[55px] lg:flex-row lg:gap-0">
           <div className="relative w-full pt-[10px] lg:w-[60%] lg:before:absolute lg:before:left-0 lg:before:top-0 lg:before:h-[10px] lg:before:w-[170px] lg:before:bg-brand lg:before:content-[''] lg:after:absolute lg:after:left-[-10px] lg:after:top-0 lg:after:h-[170px] lg:after:w-[10px] lg:after:bg-brand lg:after:content-['']">
             <Image
-              src="/images/image 1.png"
+              src="/images/image.png"
               alt="Hancok community"
               width={700}
               height={400}

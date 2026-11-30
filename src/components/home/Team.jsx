@@ -2,10 +2,10 @@ import React from "react";
 import Image from "next/image";
 
 const teams = [
-  { img: "/images/team-1 1.png", width: 650, height: 429, name: "Paladins" },
-  { img: "/images/team-2 1.png", width: 650, height: 429, name: "CS:GO" },
-  { img: "/images/team-3 1.png", width: 650, height: 429, name: "DOTA 2" },
-  { img: "/images/team-4 1.png", width: 650, height: 429, name: "VALORANT" },
+  { img: "/images/team-1.png", width: 650, height: 429, name: "Paladins" },
+  { img: "/images/team-2.png", width: 650, height: 429, name: "CS:GO" },
+  { img: "/images/team-3.png", width: 650, height: 429, name: "DOTA 2" },
+  { img: "/images/team-4.png", width: 650, height: 429, name: "VALORANT" },
 ];
 
 const socials = ["fa-facebook-f", "fa-linkedin-in", "fa-twitter"];

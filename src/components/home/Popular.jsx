@@ -22,7 +22,7 @@ export const Popular = () => {
               WORLD
             </h3>
             <Image
-              src="/images/trend-games3 1.png"
+              src="/images/trend-games3.png"
               alt="trend games"
               width={651}
               height={400}

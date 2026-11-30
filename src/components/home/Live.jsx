@@ -9,14 +9,14 @@ const streams = [
 
 const matches = [
   {
-    left: { img: "/images/contest1 1.png", width: 100, height: 99, name: "TEAM DELTA" },
+    left: { img: "/images/contest1.png", width: 100, height: 99, name: "TEAM DELTA" },
     score: "9:12",
-    right: { img: "/images/contest2 1.png", width: 100, height: 99, name: "TEAM DELTA" },
+    right: { img: "/images/contest2.png", width: 100, height: 99, name: "TEAM DELTA" },
   },
   {
-    left: { img: "/images/contest3 1.png", width: 100, height: 100, name: "TEAM DEVILS" },
+    left: { img: "/images/contest3.png", width: 100, height: 100, name: "TEAM DEVILS" },
     score: "17:8",
-    right: { img: "/images/contest4 1.png", width: 100, height: 99, name: "TEAM NINJA" },
+    right: { img: "/images/contest4.png", width: 100, height: 99, name: "TEAM NINJA" },
   },
 ];
 
