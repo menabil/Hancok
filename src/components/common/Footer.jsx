@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -38,7 +40,33 @@ const gallery = [
   "/images/fglary6.png",
 ];
 
+const STORAGE_KEY = "hancok:subscribers";
+
 export const Footer = () => {
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState(null);
+
+  const handleSubscribe = (event) => {
+    event.preventDefault();
+    const value = email.trim();
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      setStatus("error");
+      return;
+    }
+
+    try {
+      const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (!stored.includes(value)) stored.push(value);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
+    } catch {
+      // localStorage may be unavailable (e.g. private browsing)
+    }
+
+    setStatus("success");
+    setEmail("");
+  };
+
   return (
     <>
       <footer
@@ -52,14 +80,24 @@ export const Footer = () => {
               subscribe us to get latest news in your inbox from hancok
               community
             </h3>
-            <form className="relative w-full lg:w-[30%]">
+            <form
+              className="relative w-full lg:w-[30%]"
+              onSubmit={handleSubscribe}
+              noValidate
+            >
               <label htmlFor="subscribe-email" className="sr-only">
                 Email address
               </label>
               <input
                 id="subscribe-email"
                 type="email"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (status) setStatus(null);
+                }}
                 placeholder="your Email"
+                aria-invalid={status === "error"}
                 className="w-[90%] rounded-[30px] px-[20px] py-[10px] font-barlow text-[16px] font-medium uppercase text-muted outline-none"
               />
               <button
@@ -70,6 +108,16 @@ export const Footer = () => {
                   SUBSCRIBE
                 </span>
               </button>
+              {status && (
+                <p
+                  role="status"
+                  className="absolute left-[20px] top-full mt-[8px] font-barlow text-[14px] text-white"
+                >
+                  {status === "success"
+                    ? "Thanks! You've been subscribed."
+                    : "Please enter a valid email address."}
+                </p>
+              )}
             </form>
           </div>
 
