@@ -9,11 +9,6 @@ import { useSession } from "@/components/common/SessionProvider";
 import { SearchOverlay } from "@/components/common/SearchOverlay";
 import { SignInModal } from "@/components/common/SignInModal";
 
-const languages = [
-  { code: "en", label: "English" },
-  { code: "bn", label: "বাংলা" },
-];
-
 const sectionIds = [
   "banner",
   "about",
@@ -30,13 +25,11 @@ export const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [signInOpen, setSignInOpen] = useState(false);
-  const [langOpen, setLangOpen] = useState(false);
   const { count, openCart } = useCart();
-  const { user, signOut, locale, setLocale } = useSession();
+  const { user, signOut } = useSession();
 
   const closeMenu = () => {
     setOpen(false);
-    setLangOpen(false);
   };
 
   useEffect(() => {
@@ -112,39 +105,6 @@ export const Header = () => {
           </nav>
 
           <div className="hidden text-right lg:block lg:w-[30%]">
-            <div className="relative inline-block">
-              <button
-                type="button"
-                onClick={() => setLangOpen((value) => !value)}
-                aria-label="Select language"
-                aria-expanded={langOpen}
-                className="px-[10px] text-[16px] uppercase text-white transition-colors duration-300 hover:text-brand"
-              >
-                <i className="fa-solid fa-globe" />
-                <span className="ml-[4px] text-[13px]">{locale}</span>
-              </button>
-              {langOpen && (
-                <ul className="absolute right-0 top-full z-50 mt-[10px] w-[130px] bg-ink-900 py-[5px] shadow-lg">
-                  {languages.map((language) => (
-                    <li key={language.code}>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setLocale(language.code);
-                          setLangOpen(false);
-                        }}
-                        className={`block w-full px-[15px] py-[8px] text-left font-oswald text-[15px] transition-colors hover:text-brand ${
-                          locale === language.code ? "text-brand" : "text-white"
-                        }`}
-                      >
-                        {language.label}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-
             {user ? (
               <button
                 type="button"
@@ -219,15 +179,6 @@ export const Header = () => {
           </ul>
           <div className="px-[15px] py-[15px]">
             <div className="flex items-center gap-[20px]">
-              <button
-                type="button"
-                onClick={() => setLangOpen((value) => !value)}
-                aria-label="Select language"
-                aria-expanded={langOpen}
-                className="text-[16px] uppercase text-white hover:text-brand"
-              >
-                <i className="fa-solid fa-globe" /> {locale}
-              </button>
               {user ? (
                 <button
                   type="button"
@@ -278,25 +229,6 @@ export const Header = () => {
                 </span>
               </button>
             </div>
-            {langOpen && (
-              <div className="mt-[10px] flex gap-[15px]">
-                {languages.map((language) => (
-                  <button
-                    key={language.code}
-                    type="button"
-                    onClick={() => {
-                      setLocale(language.code);
-                      setLangOpen(false);
-                    }}
-                    className={`font-oswald text-[15px] transition-colors hover:text-brand ${
-                      locale === language.code ? "text-brand" : "text-[#ddd]"
-                    }`}
-                  >
-                    {language.label}
-                  </button>
-                ))}
-              </div>
-            )}
           </div>
         </nav>
       </div>
