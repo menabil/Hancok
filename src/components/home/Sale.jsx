@@ -20,14 +20,17 @@ export const Sale = () => {
 
         <div className="mb-[70px] grid grid-cols-1 gap-[30px] sm:grid-cols-2 lg:flex lg:justify-between lg:gap-0">
           {products.map((product) => (
-            <div key={product.img} className="group">
+            <div
+              key={product.img}
+              className="group w-full min-w-0 lg:w-[315px]"
+            >
               <div className="relative transition-transform duration-300 group-hover:scale-[1.03]">
                 <Image
                   src={product.img}
                   alt={product.title}
                   width={product.width}
                   height={product.height}
-                  className="w-full lg:w-auto"
+                  className="w-full"
                 />
                 <button
                   type="button"

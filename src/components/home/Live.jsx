@@ -32,13 +32,16 @@ export const Live = () => {
 
         <div className="grid grid-cols-1 gap-[20px] pb-[60px] sm:grid-cols-3 lg:flex lg:justify-between lg:gap-0">
           {streams.map((stream) => (
-            <div key={stream.src}>
+            <div
+              key={stream.src}
+              className="w-full min-w-0 lg:w-[427px]"
+            >
               <Image
                 src={stream.src}
                 alt="Hancok live tournament stream"
                 width={stream.width}
                 height={stream.height}
-                className="w-full transition-transform duration-300 hover:scale-[1.03] lg:w-auto"
+                className="w-full transition-transform duration-300 hover:scale-[1.03]"
               />
             </div>
           ))}

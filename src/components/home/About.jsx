@@ -34,7 +34,7 @@ export const About = () => {
               alt="Hancok community"
               width={700}
               height={400}
-              className="w-full lg:w-auto"
+              className="w-full max-w-[700px]"
             />
           </div>
 
