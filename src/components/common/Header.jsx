@@ -19,7 +19,7 @@ const sectionIds = [
 export const Header = () => {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("/");
-  const { count } = useCart();
+  const { count, openCart } = useCart();
 
   const closeMenu = () => setOpen(false);
 
@@ -107,8 +107,9 @@ export const Header = () => {
             >
               <i className="fa-solid fa-magnifying-glass" />
             </Link>
-            <Link
-              href="#"
+            <button
+              type="button"
+              onClick={openCart}
               aria-label={`Cart, ${count} item${count === 1 ? "" : "s"}`}
               className="relative px-[10px] text-[16px] text-white transition-colors duration-300 hover:text-brand"
             >
@@ -116,7 +117,7 @@ export const Header = () => {
               <span className="absolute right-0 top-[-6px] min-w-[16px] rounded-full bg-brand px-[4px] text-center font-oswald text-[11px] leading-[16px] text-white">
                 {count}
               </span>
-            </Link>
+            </button>
           </div>
 
           <button
@@ -174,9 +175,12 @@ export const Header = () => {
             >
               <i className="fa-solid fa-magnifying-glass" />
             </Link>
-            <Link
-              href="#"
-              onClick={closeMenu}
+            <button
+              type="button"
+              onClick={() => {
+                closeMenu();
+                openCart();
+              }}
               aria-label={`Cart, ${count} item${count === 1 ? "" : "s"}`}
               className="relative text-[16px] text-white hover:text-brand"
             >
@@ -184,7 +188,7 @@ export const Header = () => {
               <span className="absolute right-[-10px] top-[-6px] min-w-[16px] rounded-full bg-brand px-[4px] text-center font-oswald text-[11px] leading-[16px] text-white">
                 {count}
               </span>
-            </Link>
+            </button>
           </div>
         </nav>
       </div>

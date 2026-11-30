@@ -11,6 +11,7 @@ const products = [
     height: 430,
     title: "Horizon Zero Dawn™ Complet...",
     studio: "Guerrilla Games",
+    price: 7.99,
   },
   {
     img: "/images/sale3.png",
@@ -18,6 +19,7 @@ const products = [
     height: 430,
     title: "Disciples: Liberation",
     studio: "Frima Studio",
+    price: 7.99,
   },
   {
     img: "/images/sale4.png",
@@ -25,6 +27,7 @@ const products = [
     height: 430,
     title: "Horizon Zero Dawn™ Complet...",
     studio: "Guerrilla Games",
+    price: 7.99,
   },
   {
     img: "/images/sale5.png",
@@ -32,6 +35,7 @@ const products = [
     height: 430,
     title: "Industries of Titan",
     studio: "Brace Yourself Games",
+    price: 7.99,
   },
 ];
 

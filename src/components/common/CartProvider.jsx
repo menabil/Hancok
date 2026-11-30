@@ -4,6 +4,7 @@ import React, {
   createContext,
   useContext,
   useMemo,
+  useState,
   useSyncExternalStore,
 } from "react";
 
@@ -55,6 +56,7 @@ const CartContext = createContext(null);
 
 export const CartProvider = ({ children }) => {
   const items = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const [isOpen, setIsOpen] = useState(false);
 
   const addToCart = (product) => {
     const id = product.img;
@@ -64,8 +66,38 @@ export const CartProvider = ({ children }) => {
       ? current.map((item) =>
           item.id === id ? { ...item, qty: item.qty + 1 } : item,
         )
-      : [...current, { id, title: product.title, img: product.img, qty: 1 }];
+      : [
+          ...current,
+          {
+            id,
+            title: product.title,
+            img: product.img,
+            price: product.price ?? 0,
+            qty: 1,
+          },
+        ];
     setCart(next);
+  };
+
+  const removeFromCart = (id) => {
+    setCart(getSnapshot().filter((item) => item.id !== id));
+  };
+
+  const increaseQty = (id) => {
+    setCart(
+      getSnapshot().map((item) =>
+        item.id === id ? { ...item, qty: item.qty + 1 } : item,
+      ),
+    );
+  };
+
+  const decreaseQty = (id) => {
+    setCart(
+      getSnapshot().flatMap((item) => {
+        if (item.id !== id) return [item];
+        return item.qty > 1 ? [{ ...item, qty: item.qty - 1 }] : [];
+      }),
+    );
   };
 
   const count = useMemo(
@@ -73,7 +105,29 @@ export const CartProvider = ({ children }) => {
     [items],
   );
 
-  const value = useMemo(() => ({ items, count, addToCart }), [items, count]);
+  const total = useMemo(
+    () => items.reduce((sum, item) => sum + (item.price ?? 0) * item.qty, 0),
+    [items],
+  );
+
+  const openCart = () => setIsOpen(true);
+  const closeCart = () => setIsOpen(false);
+
+  const value = useMemo(
+    () => ({
+      items,
+      count,
+      total,
+      isOpen,
+      addToCart,
+      removeFromCart,
+      increaseQty,
+      decreaseQty,
+      openCart,
+      closeCart,
+    }),
+    [items, count, total, isOpen],
+  );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 };
