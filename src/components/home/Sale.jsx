@@ -37,10 +37,10 @@ export const Sale = () => {
     <section id="sale" className="bg-ink-900 py-[90px]">
       <div className="mx-auto w-full max-w-[1320px] px-[15px] xl:px-0">
         <div className="text-center lg:text-right">
-          <h3 className="relative mb-[50px] text-center font-barlow text-[26px] font-semibold leading-[34px] tracking-[3px] text-white lg:text-right lg:text-[38px] lg:leading-[45px] lg:before:absolute lg:before:bottom-[8px] lg:before:right-[95px] lg:before:h-[4px] lg:before:w-[100px] lg:before:bg-brand lg:before:content-['']">
+          <h2 className="relative mb-[50px] text-center font-barlow text-[26px] font-semibold leading-[34px] tracking-[3px] text-white lg:text-right lg:text-[38px] lg:leading-[45px] lg:before:absolute lg:before:bottom-[8px] lg:before:right-[95px] lg:before:h-[4px] lg:before:w-[100px] lg:before:bg-brand lg:before:content-['']">
             TOP GAMES ON BLACK FRIDAY <br />
             SALE
-          </h3>
+          </h2>
         </div>
 
         <div className="mb-[70px] grid grid-cols-1 gap-[30px] sm:grid-cols-2 lg:flex lg:justify-between lg:gap-0">
@@ -56,14 +56,15 @@ export const Sale = () => {
                 />
                 <a
                   href="#"
+                  aria-label={`Add ${product.title} to cart`}
                   className="invisible absolute right-[10px] top-[15px] rounded-full border-2 border-white bg-ink-800 p-[4px] text-white opacity-0 transition group-hover:visible group-hover:opacity-100"
                 >
                   <i className="fa-solid fa-plus" />
                 </a>
               </div>
-              <h6 className="mt-[20px] font-barlow text-[22px] font-semibold text-white">
+              <h3 className="mt-[20px] font-barlow text-[22px] font-semibold text-white">
                 {product.title}
-              </h6>
+              </h3>
               <p className="py-[20px] font-oswald text-[16px] tracking-[1px] text-muted">
                 {product.studio}
               </p>
@@ -89,9 +90,9 @@ export const Sale = () => {
         <div className="bg-ink-800">
           <div className="flex flex-col gap-[30px] px-[25px] py-[35px] lg:flex-row lg:justify-between lg:gap-0 lg:py-[45px] lg:pl-[45px] lg:pr-[110px]">
             <div className="font-oswald">
-              <h4 className="text-[16px] font-medium tracking-[2px] text-brand">
+              <h3 className="text-[16px] font-medium tracking-[2px] text-brand">
                 Choose Your Favourite Game
-              </h4>
+              </h3>
               <h3 className="w-full max-w-[580px] py-[15px] font-barlow text-[28px] font-semibold uppercase leading-[36px] text-white lg:text-[38px] lg:leading-[47px]">
                 Explore hancok catalog for your next favorite game!
               </h3>
@@ -101,9 +102,9 @@ export const Sale = () => {
                 officia labore aut? Et, vero!
               </p>
               <div>
-                <h5 className="inline-block bg-ink-950 px-[30px] py-[20px] text-[16px] text-white transition duration-300 hover:text-brand">
+                <p className="inline-block bg-ink-950 px-[30px] py-[20px] text-[16px] text-white transition duration-300 hover:text-brand">
                   Browse All
-                </h5>
+                </p>
               </div>
             </div>
             <div>

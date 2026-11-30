@@ -3,9 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 const socials = [
-  { icon: "fa-facebook-f", href: "#" },
-  { icon: "fa-linkedin-in", href: "#" },
-  { icon: "fa-twitter", href: "#" },
+  { icon: "fa-facebook-f", name: "Facebook", href: "#" },
+  { icon: "fa-linkedin-in", name: "LinkedIn", href: "#" },
+  { icon: "fa-twitter", name: "Twitter", href: "#" },
 ];
 
 const linkColumn = [
@@ -53,7 +53,11 @@ export const Footer = () => {
               community
             </h3>
             <form className="relative w-full lg:w-[30%]">
+              <label htmlFor="subscribe-email" className="sr-only">
+                Email address
+              </label>
               <input
+                id="subscribe-email"
                 type="email"
                 placeholder="your Email"
                 className="w-[90%] rounded-[30px] px-[20px] py-[10px] font-barlow text-[16px] font-medium uppercase text-muted outline-none"
@@ -88,6 +92,7 @@ export const Footer = () => {
                   <a
                     key={s.icon}
                     href={s.href}
+                    aria-label={`Hancok on ${s.name}`}
                     className="inline-flex h-[40px] w-[40px] items-center justify-center rounded-full bg-[#212529] text-[20px] text-white hover:bg-brand"
                   >
                     <i className={`fa-brands ${s.icon}`} />

@@ -22,9 +22,9 @@ export const About = () => {
     <section id="about" className="bg-ink-950 pb-[80px] pt-[35px]">
       <div className="mx-auto w-full max-w-[1320px] px-[15px] xl:px-0">
         <div className="font-oswald">
-          <h3 className="relative w-full max-w-[520px] text-[28px] font-semibold leading-[40px] tracking-[0.2em] text-white lg:text-[40px] lg:leading-[56px] lg:after:absolute lg:after:bottom-[10px] lg:after:right-[190px] lg:after:h-[5px] lg:after:w-[120px] lg:after:bg-brand lg:after:content-['']">
+          <h2 className="relative w-full max-w-[520px] text-[28px] font-semibold leading-[40px] tracking-[0.2em] text-white lg:text-[40px] lg:leading-[56px] lg:after:absolute lg:after:bottom-[10px] lg:after:right-[190px] lg:after:h-[5px] lg:after:w-[120px] lg:after:bg-brand lg:after:content-['']">
             ABOUT THE BIGGEST HANCOK COMMUNITY
-          </h3>
+          </h2>
         </div>
 
         <div className="flex flex-col gap-[40px] pb-[50px] pt-[55px] lg:flex-row lg:gap-0">
@@ -39,9 +39,9 @@ export const About = () => {
           </div>
 
           <div className="w-full font-oswald lg:w-[40%]">
-            <h4 className="text-[27px] font-semibold text-white">
+            <h3 className="text-[27px] font-semibold text-white">
               MOST POPULAR GAMING PLATFORM.
-            </h4>
+            </h3>
             <ul className="pb-[15px] pt-[10px]">
               {features.map((feature) => (
                 <li key={feature}>

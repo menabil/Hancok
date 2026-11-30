@@ -25,9 +25,9 @@ export const Live = () => {
     <section id="live" className="bg-ink-950 py-[90px]">
       <div className="mx-auto w-full max-w-[1320px] px-[15px] xl:px-0">
         <div className="font-oswald">
-          <h3 className="relative mb-[70px] w-full max-w-[520px] text-[26px] font-semibold leading-[40px] tracking-[3px] text-white lg:text-[38px] lg:leading-[56px] lg:after:absolute lg:after:bottom-[11px] lg:after:right-[240px] lg:after:h-[5px] lg:after:w-[120px] lg:after:bg-brand lg:after:content-['']">
+          <h2 className="relative mb-[70px] w-full max-w-[520px] text-[26px] font-semibold leading-[40px] tracking-[3px] text-white lg:text-[38px] lg:leading-[56px] lg:after:absolute lg:after:bottom-[11px] lg:after:right-[240px] lg:after:h-[5px] lg:after:w-[120px] lg:after:bg-brand lg:after:content-['']">
             LIVE STREAMIN VIDEO BY HANCOK
-          </h3>
+          </h2>
         </div>
 
         <div className="grid grid-cols-1 gap-[20px] pb-[60px] sm:grid-cols-3 lg:flex lg:justify-between lg:gap-0">

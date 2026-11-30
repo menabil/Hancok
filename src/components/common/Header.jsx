@@ -87,6 +87,7 @@ export const Header = () => {
           <div className="hidden text-right lg:block lg:w-[30%]">
             <Link
               href="#"
+              aria-label="Select language"
               className="px-[10px] text-[16px] text-white transition-colors duration-300 hover:text-brand"
             >
               <i className="fa-solid fa-globe" />
@@ -99,6 +100,7 @@ export const Header = () => {
             </Link>
             <Link
               href="#"
+              aria-label="Search"
               className="px-[10px] text-[16px] text-white transition-colors duration-300 hover:text-brand"
             >
               <i className="fa-solid fa-magnifying-glass" />
@@ -140,6 +142,7 @@ export const Header = () => {
             <Link
               href="#"
               onClick={closeMenu}
+              aria-label="Select language"
               className="text-[16px] text-white hover:text-brand"
             >
               <i className="fa-solid fa-globe" />
@@ -154,6 +157,7 @@ export const Header = () => {
             <Link
               href="#"
               onClick={closeMenu}
+              aria-label="Search"
               className="text-[16px] text-white hover:text-brand"
             >
               <i className="fa-solid fa-magnifying-glass" />

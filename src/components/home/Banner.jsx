@@ -2,10 +2,10 @@ import React from "react";
 import Image from "next/image";
 
 const socials = [
-  { icon: "fa-facebook-f", href: "#" },
-  { icon: "fa-linkedin-in", href: "#" },
-  { icon: "fa-twitter", href: "#" },
-  { icon: "fa-instagram", href: "#" },
+  { icon: "fa-facebook-f", name: "Facebook", href: "#" },
+  { icon: "fa-linkedin-in", name: "LinkedIn", href: "#" },
+  { icon: "fa-twitter", name: "Twitter", href: "#" },
+  { icon: "fa-instagram", name: "Instagram", href: "#" },
 ];
 
 export const Banner = () => {
@@ -25,9 +25,9 @@ export const Banner = () => {
 
       <div className="relative z-10 mx-auto w-full max-w-[1320px] px-[15px] xl:px-0">
         <div className="font-oswald text-white">
-          <h3 className="text-[20px] font-normal uppercase leading-[30px] tracking-[0.2em] lg:text-[27px] lg:leading-[40px]">
+          <p className="text-[20px] font-normal uppercase leading-[30px] tracking-[0.2em] lg:text-[27px] lg:leading-[40px]">
             LIFE TIME
-          </h3>
+          </p>
           <h1 className="relative inline-block text-[34px] font-semibold uppercase leading-[46px] sm:text-[44px] sm:leading-[62px] lg:text-[60px] lg:leading-[90px] lg:after:absolute lg:after:bottom-[18px] lg:after:right-[-125px] lg:after:h-[5px] lg:after:w-[100px] lg:after:bg-white lg:after:content-['']">
             GAMING EXPERIENCE
           </h1>
@@ -50,6 +50,7 @@ export const Banner = () => {
             <a
               key={s.icon}
               href={s.href}
+              aria-label={`Hancok on ${s.name}`}
               className="px-[5px] text-[20px] text-black transition duration-300 hover:text-brand"
             >
               <i

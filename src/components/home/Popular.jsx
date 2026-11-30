@@ -9,7 +9,7 @@ export const Popular = () => {
           <div className="pt-[20px]">
             <Image
               src="/images/violant.png"
-              alt="violant"
+              alt="VALORANT game artwork"
               width={651}
               height={564}
               className="w-full lg:w-auto"
@@ -17,13 +17,13 @@ export const Popular = () => {
           </div>
 
           <div className="relative w-full lg:w-auto">
-            <h3 className="relative mb-[40px] text-center font-barlow text-[26px] font-semibold leading-[34px] tracking-[3px] text-white lg:mb-[80px] lg:text-right lg:text-[38px] lg:leading-[45px] lg:before:absolute lg:before:bottom-[5px] lg:before:right-[125px] lg:before:h-[4px] lg:before:w-[100px] lg:before:bg-brand lg:before:content-['']">
+            <h2 className="relative mb-[40px] text-center font-barlow text-[26px] font-semibold leading-[34px] tracking-[3px] text-white lg:mb-[80px] lg:text-right lg:text-[38px] lg:leading-[45px] lg:before:absolute lg:before:bottom-[5px] lg:before:right-[125px] lg:before:h-[4px] lg:before:w-[100px] lg:before:bg-brand lg:before:content-['']">
               POPULAR GAMES AROUND THE <br />
               WORLD
-            </h3>
+            </h2>
             <Image
               src="/images/trend-games3.png"
-              alt="trend games"
+              alt="Popular games around the world"
               width={651}
               height={400}
               className="w-full lg:w-auto"
@@ -31,12 +31,12 @@ export const Popular = () => {
 
             <div>
               <div className="absolute bottom-[25px] right-[50px] flex h-[30px] w-[30px] items-center justify-center rounded-full border-2 border-white hover:bg-brand">
-                <a href="#">
+                <a href="#" aria-label="Next game slide">
                   <i className="fa-solid fa-angle-right text-white" />
                 </a>
               </div>
               <div className="absolute bottom-[70px] right-[50px] flex h-[30px] w-[30px] items-center justify-center rounded-full border-2 border-white hover:bg-brand">
-                <a href="#">
+                <a href="#" aria-label="Previous game slide">
                   <i className="fa-solid fa-angle-left text-white" />
                 </a>
               </div>

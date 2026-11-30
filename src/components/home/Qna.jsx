@@ -13,9 +13,9 @@ const questions = [
 const cell = (question) => (
   <>
     <div className="pr-[42px] pt-[7px]">
-      <h3 className="inline-block bg-brand px-[25px] pb-[17px] pt-[13px] font-barlow text-[38px] font-semibold text-white">
+      <p className="inline-block bg-brand px-[25px] pb-[17px] pt-[13px] font-barlow text-[38px] font-semibold text-white">
         {question.number}
-      </h3>
+      </p>
     </div>
     <div className="w-full lg:w-[430px]">
       <h3 className="pb-[12px] font-barlow text-[22px] font-semibold text-white transition duration-300 hover:text-brand">
@@ -33,10 +33,10 @@ export const Qna = () => {
     <section id="qna" className="bg-ink-950 pb-[120px] pt-[55px] lg:pb-[200px]">
       <div className="mx-auto w-full max-w-[1320px] px-[15px] xl:px-0">
         <div className="font-barlow">
-          <h3 className="relative mb-[60px] w-full max-w-[675px] text-[26px] font-semibold leading-[38px] tracking-[2px] text-white lg:mb-[95px] lg:text-[38px] lg:leading-[50px] lg:after:absolute lg:after:bottom-[10px] lg:after:right-[220px] lg:after:h-[5px] lg:after:w-[120px] lg:after:bg-brand lg:after:content-['']">
+          <h2 className="relative mb-[60px] w-full max-w-[675px] text-[26px] font-semibold leading-[38px] tracking-[2px] text-white lg:mb-[95px] lg:text-[38px] lg:leading-[50px] lg:after:absolute lg:after:bottom-[10px] lg:after:right-[220px] lg:after:h-[5px] lg:after:w-[120px] lg:after:bg-brand lg:after:content-['']">
             FREQUENTLY ASKED QUESTION <br />
             “QUESTION & ANSWER”
-          </h3>
+          </h2>
         </div>
 
         <div className="flex flex-col lg:flex-row lg:justify-between">
