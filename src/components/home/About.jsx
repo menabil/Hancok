@@ -19,19 +19,23 @@ const stats = [
 export const About = () => {
   return (
     <section id="about" className="bg-ink-950 pb-[80px] pt-[35px]">
-      <div className="mx-auto max-w-[1320px]">
+      <div className="mx-auto w-full max-w-[1320px] px-[15px] xl:px-0">
         <div className="font-oswald">
-          <h3 className="relative w-[520px] text-[40px] font-semibold leading-[56px] tracking-[0.2em] text-white after:absolute after:bottom-[10px] after:right-[190px] after:h-[5px] after:w-[120px] after:bg-brand after:content-['']">
+          <h3 className="relative w-full max-w-[520px] text-[28px] font-semibold leading-[40px] tracking-[0.2em] text-white lg:text-[40px] lg:leading-[56px] lg:after:absolute lg:after:bottom-[10px] lg:after:right-[190px] lg:after:h-[5px] lg:after:w-[120px] lg:after:bg-brand lg:after:content-['']">
             ABOUT THE BIGGEST HANCOK COMMUNITY
           </h3>
         </div>
 
-        <div className="flex pb-[50px] pt-[55px]">
-          <div className="relative w-[60%] pt-[10px] before:absolute before:left-0 before:top-0 before:h-[10px] before:w-[170px] before:bg-brand before:content-[''] after:absolute after:left-[-10px] after:top-0 after:h-[170px] after:w-[10px] after:bg-brand after:content-['']">
-            <img src="/images/image 1.png" alt="Hancok community" />
+        <div className="flex flex-col gap-[40px] pb-[50px] pt-[55px] lg:flex-row lg:gap-0">
+          <div className="relative w-full pt-[10px] lg:w-[60%] lg:before:absolute lg:before:left-0 lg:before:top-0 lg:before:h-[10px] lg:before:w-[170px] lg:before:bg-brand lg:before:content-[''] lg:after:absolute lg:after:left-[-10px] lg:after:top-0 lg:after:h-[170px] lg:after:w-[10px] lg:after:bg-brand lg:after:content-['']">
+            <img
+              src="/images/image 1.png"
+              alt="Hancok community"
+              className="w-full lg:w-auto"
+            />
           </div>
 
-          <div className="w-[40%] font-oswald">
+          <div className="w-full font-oswald lg:w-[40%]">
             <h4 className="text-[27px] font-semibold text-white">
               MOST POPULAR GAMING PLATFORM.
             </h4>
@@ -59,11 +63,11 @@ export const About = () => {
           </div>
         </div>
 
-        <div className="flex justify-between">
+        <div className="grid grid-cols-1 gap-[20px] sm:grid-cols-2 lg:flex lg:justify-between lg:gap-0">
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="w-[23%] rounded-bl-[60px] rounded-tr-[60px] bg-ink-800 pb-[35px] pt-[25px] text-center font-oswald text-white hover:shadow-[0px_0px_30px_5px_rgba(255,70,86,0.6)]"
+              className="w-full rounded-bl-[60px] rounded-tr-[60px] bg-ink-800 pb-[35px] pt-[25px] text-center font-oswald text-white hover:shadow-[0px_0px_30px_5px_rgba(255,70,86,0.6)] lg:w-[23%]"
             >
               <img src={stat.img} alt={stat.label} className="mx-auto" />
               <p className="pt-[12px]">{stat.label}</p>

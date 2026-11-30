@@ -11,17 +11,17 @@ export const Banner = () => {
   return (
     <section
       id="banner"
-      className="bg-[url('/images/banner%202.png')] bg-cover bg-center bg-no-repeat pb-[100px] pt-[340px]"
+      className="bg-[url('/images/banner%202.png')] bg-cover bg-center bg-no-repeat pb-[60px] pt-[180px] md:pt-[240px] lg:pb-[100px] lg:pt-[340px]"
     >
-      <div className="mx-auto max-w-[1320px]">
+      <div className="mx-auto w-full max-w-[1320px] px-[15px] xl:px-0">
         <div className="font-oswald text-white">
-          <h3 className="text-[27px] font-normal uppercase leading-[40px] tracking-[0.2em]">
+          <h3 className="text-[20px] font-normal uppercase leading-[30px] tracking-[0.2em] lg:text-[27px] lg:leading-[40px]">
             LIFE TIME
           </h3>
-          <h1 className="relative inline-block text-[60px] font-semibold uppercase leading-[90px] after:absolute after:bottom-[18px] after:right-[-125px] after:h-[5px] after:w-[100px] after:bg-white after:content-['']">
+          <h1 className="relative inline-block text-[34px] font-semibold uppercase leading-[46px] sm:text-[44px] sm:leading-[62px] lg:text-[60px] lg:leading-[90px] lg:after:absolute lg:after:bottom-[18px] lg:after:right-[-125px] lg:after:h-[5px] lg:after:w-[100px] lg:after:bg-white lg:after:content-['']">
             GAMING EXPERIENCE
           </h1>
-          <p className="w-[525px] pb-[50px] pt-[10px] text-[16px] leading-[25px]">
+          <p className="w-full max-w-[525px] pb-[35px] pt-[10px] text-[16px] leading-[25px] lg:pb-[50px]">
             Lorem ipsum dolor sit amet consectetur adipisicing elit. Repudiandae
             alias voluptas optio. Veritatis recusandae pariatur qui dignissimos
             dolore similique ad adipisci eum. Quos aliquid fugiat magni illum
@@ -35,7 +35,7 @@ export const Banner = () => {
           </a>
         </div>
 
-        <div className="mt-[300px] flex gap-[10px]">
+        <div className="mt-[120px] flex gap-[10px] md:mt-[200px] lg:mt-[300px]">
           {socials.map((s) => (
             <a
               key={s.icon}

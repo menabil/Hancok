@@ -1,19 +1,28 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import Link from "next/link";
 import { siteConfig } from "@/constants/site";
 
 export const Header = () => {
+  const [open, setOpen] = useState(false);
+
+  const closeMenu = () => setOpen(false);
+
   return (
-    <header id="head" className="fixed left-0 top-0 z-50 w-full py-[25px]">
-      <div className="mx-auto max-w-[1320px]">
-        <div className="flex items-center">
-          <div className="w-[13%]">
-            <Link href="/">
-              <img src="/images/logo.png" alt="Hancok" />
+    <header
+      id="head"
+      className="fixed left-0 top-0 z-50 w-full py-[15px] lg:py-[25px]"
+    >
+      <div className="mx-auto w-full max-w-[1320px] px-[15px] xl:px-0">
+        <div className="flex items-center justify-between lg:justify-start">
+          <div className="w-[130px] lg:w-[13%]">
+            <Link href="/" onClick={closeMenu}>
+              <img src="/images/logo.png" alt="Hancok" className="w-full" />
             </Link>
           </div>
 
-          <nav className="w-[57%]">
+          <nav className="hidden lg:block lg:w-[57%]">
             <ul className="flex">
               {siteConfig.navLinks.map((item) => (
                 <li key={item.label}>
@@ -28,7 +37,7 @@ export const Header = () => {
             </ul>
           </nav>
 
-          <div className="w-[30%] text-right">
+          <div className="hidden text-right lg:block lg:w-[30%]">
             <Link
               href="#"
               className="px-[10px] text-[16px] text-white transition-colors duration-300 hover:text-brand"
@@ -48,7 +57,60 @@ export const Header = () => {
               <i className="fa-solid fa-magnifying-glass" />
             </Link>
           </div>
+
+          <button
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            className="text-[22px] text-white lg:hidden"
+          >
+            <i className={open ? "fa-solid fa-xmark" : "fa-solid fa-bars"} />
+          </button>
         </div>
+
+        <nav
+          className={`${
+            open ? "block" : "hidden"
+          } mt-[15px] bg-ink-900/95 lg:hidden`}
+        >
+          <ul>
+            {siteConfig.navLinks.map((item) => (
+              <li key={item.label}>
+                <Link
+                  href={item.href}
+                  onClick={closeMenu}
+                  className="block border-b border-white/10 px-[15px] py-[12px] text-[16px] text-[#ddd] transition-colors duration-300 hover:text-brand"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="flex items-center gap-[20px] px-[15px] py-[15px]">
+            <Link
+              href="#"
+              onClick={closeMenu}
+              className="text-[16px] text-white hover:text-brand"
+            >
+              <i className="fa-solid fa-globe" />
+            </Link>
+            <Link
+              href="#"
+              onClick={closeMenu}
+              className="text-[16px] text-white hover:text-brand"
+            >
+              <i className="fa-solid fa-right-from-bracket" /> Sign In
+            </Link>
+            <Link
+              href="#"
+              onClick={closeMenu}
+              className="text-[16px] text-white hover:text-brand"
+            >
+              <i className="fa-solid fa-magnifying-glass" />
+            </Link>
+          </div>
+        </nav>
       </div>
     </header>
   );

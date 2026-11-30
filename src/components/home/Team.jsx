@@ -12,18 +12,21 @@ const socials = ["fa-facebook-f", "fa-linkedin-in", "fa-twitter"];
 export const Team = () => {
   return (
     <section id="team" className="bg-ink-900 py-[100px]">
-      <div className="mx-auto max-w-[1320px]">
-        <div className="text-right">
-          <h3 className="relative mb-[50px] text-right font-barlow text-[38px] font-semibold leading-[45px] tracking-[2px] text-white before:absolute before:bottom-[8px] before:right-[95px] before:h-[4px] before:w-[100px] before:bg-brand before:content-['']">
+      <div className="mx-auto w-full max-w-[1320px] px-[15px] xl:px-0">
+        <div className="text-center lg:text-right">
+          <h3 className="relative mb-[50px] text-center font-barlow text-[26px] font-semibold leading-[34px] tracking-[2px] text-white lg:text-right lg:text-[38px] lg:leading-[45px] lg:before:absolute lg:before:bottom-[8px] lg:before:right-[95px] lg:before:h-[4px] lg:before:w-[100px] lg:before:bg-brand lg:before:content-['']">
             MEET OUR PROFESSIONAL ELITE <br />
             TEAM
           </h3>
         </div>
 
         {[teams.slice(0, 2), teams.slice(2, 4)].map((row, rowIndex) => (
-          <div key={rowIndex} className="flex justify-between pt-[20px]">
+          <div
+            key={rowIndex}
+            className="flex flex-col gap-[20px] pt-[20px] lg:flex-row lg:justify-between lg:gap-0"
+          >
             {row.map((team) => (
-              <div key={team.name} className="group relative w-[49%]">
+              <div key={team.name} className="group relative w-full lg:w-[49%]">
                 <img src={team.img} alt={team.name} className="block w-full" />
 
                 <div className="absolute bottom-0 w-full bg-[rgba(37,36,36,0.3)] p-[30px] transition duration-500 group-hover:invisible group-hover:opacity-0">
@@ -36,7 +39,7 @@ export const Team = () => {
                   <h3 className="pb-[10px] font-barlow text-[30px] font-semibold text-white">
                     {team.name}
                   </h3>
-                  <p className="w-[300px] pb-[20px] font-oswald text-[16px] leading-[25px] text-white">
+                  <p className="w-full pb-[20px] font-oswald text-[16px] leading-[25px] text-white lg:w-[300px]">
                     Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut
                     elit tellus, luctus nec ullamcorper
                   </p>

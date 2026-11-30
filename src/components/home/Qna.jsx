@@ -17,7 +17,7 @@ const cell = (question) => (
         {question.number}
       </h3>
     </div>
-    <div className="w-[430px]">
+    <div className="w-full lg:w-[430px]">
       <h3 className="pb-[12px] font-barlow text-[22px] font-semibold text-white transition duration-300 hover:text-brand">
         {question.title}
       </h3>
@@ -30,29 +30,29 @@ const cell = (question) => (
 
 export const Qna = () => {
   return (
-    <section id="qna" className="bg-ink-950 pb-[200px] pt-[55px]">
-      <div className="mx-auto max-w-[1320px]">
+    <section id="qna" className="bg-ink-950 pb-[120px] pt-[55px] lg:pb-[200px]">
+      <div className="mx-auto w-full max-w-[1320px] px-[15px] xl:px-0">
         <div className="font-barlow">
-          <h3 className="relative mb-[95px] w-[675px] text-[38px] font-semibold leading-[50px] tracking-[2px] text-white after:absolute after:bottom-[10px] after:right-[220px] after:h-[5px] after:w-[120px] after:bg-brand after:content-['']">
+          <h3 className="relative mb-[60px] w-full max-w-[675px] text-[26px] font-semibold leading-[38px] tracking-[2px] text-white lg:mb-[95px] lg:text-[38px] lg:leading-[50px] lg:after:absolute lg:after:bottom-[10px] lg:after:right-[220px] lg:after:h-[5px] lg:after:w-[120px] lg:after:bg-brand lg:after:content-['']">
             FREQUENTLY ASKED QUESTION <br />
             “QUESTION & ANSWER”
           </h3>
         </div>
 
-        <div className="flex justify-between">
-          <div className="flex border-b-2 border-r-2 border-muted pb-[75px] pr-[131px]">
+        <div className="flex flex-col lg:flex-row lg:justify-between">
+          <div className="flex border-b-2 border-muted pb-[40px] lg:border-r-2 lg:pb-[75px] lg:pr-[131px]">
             {cell(questions[0])}
           </div>
-          <div className="flex border-b-2 border-muted pb-[75px] pl-[125px]">
+          <div className="flex border-b-2 border-muted pb-[40px] pt-[40px] lg:border-b-0 lg:pb-[75px] lg:pt-0 lg:pl-[125px]">
             {cell(questions[1])}
           </div>
         </div>
 
-        <div className="flex justify-between">
-          <div className="flex border-r-2 border-muted pr-[125px] pt-[75px]">
+        <div className="flex flex-col lg:flex-row lg:justify-between">
+          <div className="flex border-b-2 border-muted pb-[40px] pt-[40px] lg:border-b-0 lg:border-r-2 lg:pb-0 lg:pt-[75px] lg:pr-[125px]">
             {cell(questions[2])}
           </div>
-          <div className="flex pl-[125px] pt-[75px]">
+          <div className="flex pt-[40px] lg:pb-0 lg:pt-[75px] lg:pl-[125px]">
             {cell(questions[3])}
           </div>
         </div>

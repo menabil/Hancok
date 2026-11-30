@@ -10,18 +10,18 @@ const items = [
 export const Accessories = () => {
   return (
     <section id="accesoriese" className="bg-ink-950 py-[90px]">
-      <div className="mx-auto max-w-[1320px]">
+      <div className="mx-auto w-full max-w-[1320px] px-[15px] xl:px-0">
         <div className="font-oswald">
-          <h3 className="relative mb-[100px] w-[520px] pl-[25px] text-[38px] font-semibold leading-[56px] tracking-[2px] text-white after:absolute after:bottom-[11px] after:right-[150px] after:h-[5px] after:w-[120px] after:bg-brand after:content-['']">
+          <h3 className="relative mb-[60px] w-full max-w-[520px] text-[26px] font-semibold leading-[40px] tracking-[2px] text-white lg:mb-[100px] lg:pl-[25px] lg:text-[38px] lg:leading-[56px] lg:after:absolute lg:after:bottom-[11px] lg:after:right-[150px] lg:after:h-[5px] lg:after:w-[120px] lg:after:bg-brand lg:after:content-['']">
             WE PROVIDE ALL GAMING <br />
             ACCESORIES
           </h3>
         </div>
 
-        <div className="relative flex justify-between">
+        <div className="relative flex flex-col gap-[20px] lg:flex-row lg:justify-between lg:gap-0">
           <a
             href="#"
-            className="absolute left-[-25px] top-1/2 flex h-[40px] w-[40px] -translate-y-1/2 items-center justify-center rounded-full border-2 border-white text-[20px] text-white hover:bg-brand"
+            className="absolute left-[-25px] top-1/2 hidden h-[40px] w-[40px] -translate-y-1/2 items-center justify-center rounded-full border-2 border-white text-[20px] text-white hover:bg-brand lg:flex"
           >
             <i className="fa-solid fa-angle-left" />
           </a>
@@ -29,7 +29,7 @@ export const Accessories = () => {
           {items.map((item, index) => (
             <div
               key={index}
-              className="w-[23.5%] bg-ink-800 px-[38px] py-[24px] text-center font-oswald"
+              className="w-full bg-ink-800 px-[38px] py-[24px] text-center font-oswald lg:w-[23.5%]"
             >
               <h4 className="text-[40px] font-medium leading-[60px] text-white">
                 $95
@@ -50,7 +50,7 @@ export const Accessories = () => {
 
           <a
             href="#"
-            className="absolute right-[-25px] top-1/2 flex h-[40px] w-[40px] -translate-y-1/2 items-center justify-center rounded-full border-2 border-white text-[20px] text-white hover:bg-brand"
+            className="absolute right-[-25px] top-1/2 hidden h-[40px] w-[40px] -translate-y-1/2 items-center justify-center rounded-full border-2 border-white text-[20px] text-white hover:bg-brand lg:flex"
           >
             <i className="fa-solid fa-angle-right" />
           </a>

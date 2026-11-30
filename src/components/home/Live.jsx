@@ -22,20 +22,20 @@ const matches = [
 export const Live = () => {
   return (
     <section id="live" className="bg-ink-950 py-[90px]">
-      <div className="mx-auto max-w-[1320px]">
+      <div className="mx-auto w-full max-w-[1320px] px-[15px] xl:px-0">
         <div className="font-oswald">
-          <h3 className="relative mb-[70px] w-[520px] text-[38px] font-semibold leading-[56px] tracking-[3px] text-white after:absolute after:bottom-[11px] after:right-[240px] after:h-[5px] after:w-[120px] after:bg-brand after:content-['']">
+          <h3 className="relative mb-[70px] w-full max-w-[520px] text-[26px] font-semibold leading-[40px] tracking-[3px] text-white lg:text-[38px] lg:leading-[56px] lg:after:absolute lg:after:bottom-[11px] lg:after:right-[240px] lg:after:h-[5px] lg:after:w-[120px] lg:after:bg-brand lg:after:content-['']">
             LIVE STREAMIN VIDEO BY HANCOK
           </h3>
         </div>
 
-        <div className="flex justify-between pb-[60px]">
+        <div className="grid grid-cols-1 gap-[20px] pb-[60px] sm:grid-cols-3 lg:flex lg:justify-between lg:gap-0">
           {streams.map((src) => (
             <div key={src}>
               <img
                 src={src}
                 alt="live stream"
-                className="transition-transform duration-300 hover:scale-[1.03]"
+                className="w-full transition-transform duration-300 hover:scale-[1.03] lg:w-auto"
               />
             </div>
           ))}
@@ -50,11 +50,11 @@ export const Live = () => {
         {matches.map((match, index) => (
           <div
             key={match.score}
-            className={`flex items-center justify-between px-[115px] ${
+            className={`flex flex-col items-center gap-[15px] lg:flex-row lg:justify-between lg:gap-0 lg:px-[115px] ${
               index > 0 ? "mt-[60px]" : ""
             }`}
           >
-            <div className="flex w-[35%] items-center justify-between bg-ink-800 py-[10px] pl-[3px] pr-[62px] [clip-path:polygon(0_0,100%_0,100%_0%,90%_100%,0_100%)]">
+            <div className="flex w-full items-center justify-between bg-ink-800 py-[10px] pl-[3px] pr-[62px] [clip-path:polygon(0_0,100%_0,100%_0%,90%_100%,0_100%)] lg:w-[35%]">
               <img src={match.left.img} alt={match.left.name} />
               <p className="font-barlow text-[32px] font-medium text-white">
                 {match.left.name}
@@ -65,7 +65,7 @@ export const Live = () => {
               <p>{match.score}</p>
             </div>
 
-            <div className="flex w-[35%] items-center justify-between bg-ink-800 py-[10px] pl-[62px] pr-[3px] [clip-path:polygon(0%_0%,0%_0%,100%_0%,100%_100%,10%_100%)]">
+            <div className="flex w-full items-center justify-between bg-ink-800 py-[10px] pl-[62px] pr-[3px] [clip-path:polygon(0%_0%,0%_0%,100%_0%,100%_100%,10%_100%)] lg:w-[35%]">
               <p className="font-barlow text-[32px] font-medium text-white">
                 {match.right.name}
               </p>

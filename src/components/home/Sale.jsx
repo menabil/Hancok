@@ -26,19 +26,23 @@ const products = [
 export const Sale = () => {
   return (
     <section id="sale" className="bg-ink-900 py-[90px]">
-      <div className="mx-auto max-w-[1320px]">
-        <div className="text-right">
-          <h3 className="relative mb-[50px] text-right font-barlow text-[38px] font-semibold leading-[45px] tracking-[3px] text-white before:absolute before:bottom-[8px] before:right-[95px] before:h-[4px] before:w-[100px] before:bg-brand before:content-['']">
+      <div className="mx-auto w-full max-w-[1320px] px-[15px] xl:px-0">
+        <div className="text-center lg:text-right">
+          <h3 className="relative mb-[50px] text-center font-barlow text-[26px] font-semibold leading-[34px] tracking-[3px] text-white lg:text-right lg:text-[38px] lg:leading-[45px] lg:before:absolute lg:before:bottom-[8px] lg:before:right-[95px] lg:before:h-[4px] lg:before:w-[100px] lg:before:bg-brand lg:before:content-['']">
             TOP GAMES ON BLACK FRIDAY <br />
             SALE
           </h3>
         </div>
 
-        <div className="mb-[70px] flex justify-between">
+        <div className="mb-[70px] grid grid-cols-1 gap-[30px] sm:grid-cols-2 lg:flex lg:justify-between lg:gap-0">
           {products.map((product) => (
             <div key={product.img} className="group">
               <div className="relative transition-transform duration-300 group-hover:scale-[1.03]">
-                <img src={product.img} alt={product.title} />
+                <img
+                  src={product.img}
+                  alt={product.title}
+                  className="w-full lg:w-auto"
+                />
                 <a
                   href="#"
                   className="invisible absolute right-[10px] top-[15px] rounded-full border-2 border-white bg-ink-800 p-[4px] text-white opacity-0 transition group-hover:visible group-hover:opacity-100"
@@ -72,12 +76,12 @@ export const Sale = () => {
         </div>
 
         <div className="bg-ink-800">
-          <div className="flex justify-between pb-[45px] pl-[45px] pr-[110px] pt-[45px]">
+          <div className="flex flex-col gap-[30px] px-[25px] py-[35px] lg:flex-row lg:justify-between lg:gap-0 lg:py-[45px] lg:pl-[45px] lg:pr-[110px]">
             <div className="font-oswald">
               <h4 className="text-[16px] font-medium tracking-[2px] text-brand">
                 Choose Your Favourite Game
               </h4>
-              <h3 className="w-[580px] py-[15px] font-barlow text-[38px] font-semibold uppercase leading-[47px] text-white">
+              <h3 className="w-full max-w-[580px] py-[15px] font-barlow text-[28px] font-semibold uppercase leading-[36px] text-white lg:text-[38px] lg:leading-[47px]">
                 Explore hancok catalog for your next favorite game!
               </h3>
               <p className="pb-[25px] text-[16px] font-medium leading-[25px] text-muted">
@@ -95,7 +99,7 @@ export const Sale = () => {
               <img
                 src="/images/slide-img.png"
                 alt="Hancok catalog"
-                className="transition-transform duration-300 hover:scale-[1.03]"
+                className="w-full transition-transform duration-300 hover:scale-[1.03] lg:w-auto"
               />
             </div>
           </div>

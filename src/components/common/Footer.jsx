@@ -24,15 +24,18 @@ const gallery = [
 export const Footer = () => {
   return (
     <>
-      <footer id="footer" className="relative bg-ink-900 pb-[70px] pt-[115px]">
-        <div className="mx-auto max-w-[1320px]">
+      <footer
+        id="footer"
+        className="relative bg-ink-900 pb-[50px] pt-[30px] lg:pb-[70px] lg:pt-[115px]"
+      >
+        <div className="mx-auto w-full max-w-[1320px] px-[15px] xl:px-0">
           {/* subscribe bar */}
-          <div className="absolute left-1/2 top-[-85px] flex w-[1320px] -translate-x-1/2 items-center justify-between bg-brand px-[30px] py-[35px]">
-            <h3 className="w-[725px] font-barlow text-[40px] font-semibold uppercase leading-[48px] text-white">
+          <div className="relative z-10 mb-[40px] flex flex-col items-center justify-between gap-[20px] bg-brand px-[20px] py-[25px] lg:absolute lg:left-1/2 lg:top-[-85px] lg:mb-0 lg:w-[calc(100%_-_30px)] lg:max-w-[1320px] lg:-translate-x-1/2 lg:flex-row lg:gap-0 lg:px-[30px] lg:py-[35px]">
+            <h3 className="w-full font-barlow text-[26px] font-semibold uppercase leading-[34px] text-white lg:w-[725px] lg:text-[40px] lg:leading-[48px]">
               subscribe us to get latest news in your inbox from hancok
               community
             </h3>
-            <form className="relative w-[30%]">
+            <form className="relative w-full lg:w-[30%]">
               <input
                 type="email"
                 placeholder="your Email"
@@ -50,10 +53,10 @@ export const Footer = () => {
           </div>
 
           {/* footer items */}
-          <div className="flex justify-between">
-            <div className="w-[40%]">
+          <div className="flex flex-col gap-[40px] lg:flex-row lg:justify-between lg:gap-0">
+            <div className="w-full lg:w-[40%]">
               <img src="/images/logo.png" alt="Hancok" />
-              <p className="w-[420px] pb-[60px] pt-[30px] font-oswald text-[16px] leading-[24px] text-muted">
+              <p className="w-full max-w-[420px] pb-[60px] pt-[30px] font-oswald text-[16px] leading-[24px] text-muted">
                 Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nam
                 vero officiis rem consectetur sunt cupiditate eius obcaecati,
                 culpa, aspernatur aperiam id.
@@ -72,7 +75,7 @@ export const Footer = () => {
             </div>
 
             {linkColumn.map((col) => (
-              <div key={col.title} className="w-[15%]">
+              <div key={col.title} className="w-full lg:w-[15%]">
                 <h3 className="pb-[30px] font-barlow text-[25px] font-semibold tracking-[2px] text-white">
                   {col.title}
                 </h3>
@@ -88,7 +91,7 @@ export const Footer = () => {
               </div>
             ))}
 
-            <div className="w-[25%]">
+            <div className="w-full lg:w-[25%]">
               <h3 className="pb-[30px] font-barlow text-[25px] font-semibold tracking-[2px] text-white">
                 GALLERY
               </h3>
@@ -120,7 +123,7 @@ export const Footer = () => {
       </footer>
 
       <section id="copy" className="bg-ink-900 pt-[25px]">
-        <div className="mx-auto max-w-[1320px]">
+        <div className="mx-auto w-full max-w-[1320px] px-[15px] xl:px-0">
           <div className="border-t-2 border-muted py-[25px] text-center font-barlow text-[20px] text-white">
             <p className="inline-block">© 2025 All rights reserved by</p>
             &nbsp;

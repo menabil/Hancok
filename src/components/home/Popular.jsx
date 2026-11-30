@@ -3,18 +3,26 @@ import React from "react";
 export const Popular = () => {
   return (
     <section id="popular" className="bg-ink-900 pb-[90px] pt-[115px]">
-      <div className="mx-auto max-w-[1320px]">
-        <div className="flex justify-between">
+      <div className="mx-auto w-full max-w-[1320px] px-[15px] xl:px-0">
+        <div className="flex flex-col gap-[30px] lg:flex-row lg:justify-between lg:gap-0">
           <div className="pt-[20px]">
-            <img src="/images/violant.png" alt="violant" />
+            <img
+              src="/images/violant.png"
+              alt="violant"
+              className="w-full lg:w-auto"
+            />
           </div>
 
-          <div className="relative">
-            <h3 className="relative mb-[80px] text-right font-barlow text-[38px] font-semibold leading-[45px] tracking-[3px] text-white before:absolute before:bottom-[5px] before:right-[125px] before:h-[4px] before:w-[100px] before:bg-brand before:content-['']">
+          <div className="relative w-full lg:w-auto">
+            <h3 className="relative mb-[40px] text-center font-barlow text-[26px] font-semibold leading-[34px] tracking-[3px] text-white lg:mb-[80px] lg:text-right lg:text-[38px] lg:leading-[45px] lg:before:absolute lg:before:bottom-[5px] lg:before:right-[125px] lg:before:h-[4px] lg:before:w-[100px] lg:before:bg-brand lg:before:content-['']">
               POPULAR GAMES AROUND THE <br />
               WORLD
             </h3>
-            <img src="/images/trend-games3 1.png" alt="trend games" />
+            <img
+              src="/images/trend-games3 1.png"
+              alt="trend games"
+              className="w-full lg:w-auto"
+            />
 
             <div>
               <div className="absolute bottom-[25px] right-[50px] flex h-[30px] w-[30px] items-center justify-center rounded-full border-2 border-white hover:bg-brand">
