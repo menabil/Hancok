@@ -1,14 +1,18 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { useSession } from "@/components/common/SessionProvider";
+import { useFocusTrap } from "@/lib/useFocusTrap";
 
 export const SignInModal = ({ onClose }) => {
   const { signIn } = useSession();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [error, setError] = useState(false);
+  const panelRef = useRef(null);
+
+  useFocusTrap(panelRef, true);
 
   useEffect(() => {
     const handleKeyDown = (event) => {
@@ -47,7 +51,7 @@ export const SignInModal = ({ onClose }) => {
     >
       <div onClick={onClose} className="absolute inset-0 bg-black/70" />
 
-      <div className="relative w-full max-w-[400px] bg-ink-900 p-[30px] shadow-xl">
+      <div ref={panelRef} tabIndex={-1} className="relative w-full max-w-[400px] bg-ink-900 p-[30px] shadow-xl outline-none">
         <button
           type="button"
           onClick={onClose}

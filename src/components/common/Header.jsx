@@ -27,6 +27,7 @@ const sectionIds = [
 export const Header = () => {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("/");
+  const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [signInOpen, setSignInOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
@@ -61,6 +62,12 @@ export const Header = () => {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   const linkClass = (href) =>
     `px-[15px] text-[16px] font-normal transition-colors duration-300 hover:text-brand ${
       active === href ? "text-brand" : "text-[#ddd]"
@@ -70,7 +77,9 @@ export const Header = () => {
     <>
       <header
         id="head"
-        className="fixed left-0 top-0 z-50 w-full py-[15px] lg:py-[25px]"
+        className={`fixed left-0 top-0 z-50 w-full py-[15px] transition-colors duration-300 lg:py-[25px] ${
+          scrolled ? "bg-ink-950/95 shadow-lg backdrop-blur" : ""
+        }`}
       >
       <div className="mx-auto w-full max-w-[1320px] px-[15px] xl:px-0">
         <div className="flex items-center justify-between lg:justify-start">

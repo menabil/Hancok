@@ -20,6 +20,13 @@ const barlowCondensed = Barlow_Condensed({
   variable: "--font-barlow-condensed",
 });
 
+/** @type {import('next').Viewport} */
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#0a0a0a",
+};
+
 /** @type {import('next').Metadata} */
 export const metadata = {
   metadataBase: new URL(siteConfig.url),

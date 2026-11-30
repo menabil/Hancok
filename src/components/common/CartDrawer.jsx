@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { useCart } from "@/components/common/CartProvider";
+import { useFocusTrap } from "@/lib/useFocusTrap";
 
 const formatPrice = (value) => `$${value.toFixed(2)}`;
 
@@ -22,6 +23,9 @@ export const CartDrawer = () => {
 
   const [step, setStep] = useState("cart");
   const [order, setOrder] = useState(null);
+  const panelRef = useRef(null);
+
+  useFocusTrap(panelRef, isOpen);
 
   const handleClose = () => {
     closeCart();
@@ -70,10 +74,12 @@ export const CartDrawer = () => {
       />
 
       <aside
+        ref={panelRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-label="Shopping cart"
-        className={`absolute right-0 top-0 flex h-full w-full max-w-[380px] flex-col bg-ink-900 shadow-xl transition-transform duration-300 ${
+        className={`absolute right-0 top-0 flex h-full w-full max-w-[380px] flex-col bg-ink-900 shadow-xl outline-none transition-transform duration-300 ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >

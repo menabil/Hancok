@@ -19,14 +19,6 @@ export const Accessories = () => {
         </div>
 
         <div className="relative flex flex-col gap-[20px] lg:flex-row lg:justify-between lg:gap-0">
-          <a
-            href="#"
-            aria-label="Previous products"
-            className="absolute left-[-25px] top-1/2 hidden h-[40px] w-[40px] -translate-y-1/2 items-center justify-center rounded-full border-2 border-white text-[20px] text-white hover:bg-brand lg:flex"
-          >
-            <i className="fa-solid fa-angle-left" />
-          </a>
-
           {items.map((item, index) => (
             <div
               key={index}
@@ -61,14 +53,6 @@ export const Accessories = () => {
               </button>
             </div>
           ))}
-
-          <a
-            href="#"
-            aria-label="Next products"
-            className="absolute right-[-25px] top-1/2 hidden h-[40px] w-[40px] -translate-y-1/2 items-center justify-center rounded-full border-2 border-white text-[20px] text-white hover:bg-brand lg:flex"
-          >
-            <i className="fa-solid fa-angle-right" />
-          </a>
         </div>
       </div>
     </section>

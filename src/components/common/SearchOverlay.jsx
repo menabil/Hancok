@@ -1,15 +1,19 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useCart } from "@/components/common/CartProvider";
 import { siteConfig } from "@/constants/site";
 import { gameProducts, accessoryProducts } from "@/constants/catalog";
+import { useFocusTrap } from "@/lib/useFocusTrap";
 
 const resolveSectionHref = (href) => (href === "/" ? "#banner" : href);
 
 export const SearchOverlay = ({ onClose }) => {
   const { addToCart } = useCart();
   const [query, setQuery] = useState("");
+  const panelRef = useRef(null);
+
+  useFocusTrap(panelRef, true);
 
   useEffect(() => {
     const handleKeyDown = (event) => {
@@ -53,7 +57,11 @@ export const SearchOverlay = ({ onClose }) => {
     >
       <div onClick={onClose} className="absolute inset-0 bg-black/70" />
 
-      <div className="relative mx-auto mt-[110px] w-full max-w-[620px] px-[15px]">
+      <div
+        ref={panelRef}
+        tabIndex={-1}
+        className="relative mx-auto mt-[110px] w-full max-w-[620px] px-[15px] outline-none"
+      >
         <div className="bg-ink-900 p-[20px] shadow-xl">
           <div className="flex items-center gap-[10px] border-b border-white/15 pb-[10px]">
             <i className="fa-solid fa-magnifying-glass text-[16px] text-muted" />

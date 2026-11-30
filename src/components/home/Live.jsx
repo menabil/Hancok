@@ -35,7 +35,7 @@ export const Live = () => {
             <div key={stream.src}>
               <Image
                 src={stream.src}
-                alt="live stream"
+                alt="Hancok live tournament stream"
                 width={stream.width}
                 height={stream.height}
                 className="w-full transition-transform duration-300 hover:scale-[1.03] lg:w-auto"

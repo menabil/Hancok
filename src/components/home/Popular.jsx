@@ -23,24 +23,11 @@ export const Popular = () => {
             </h2>
             <Image
               src="/images/trend-games3.png"
-              alt="Popular games around the world"
+              alt="Trending games played around the world"
               width={651}
               height={400}
               className="w-full lg:w-auto"
             />
-
-            <div>
-              <div className="absolute bottom-[25px] right-[50px] flex h-[30px] w-[30px] items-center justify-center rounded-full border-2 border-white hover:bg-brand">
-                <a href="#" aria-label="Next game slide">
-                  <i className="fa-solid fa-angle-right text-white" />
-                </a>
-              </div>
-              <div className="absolute bottom-[70px] right-[50px] flex h-[30px] w-[30px] items-center justify-center rounded-full border-2 border-white hover:bg-brand">
-                <a href="#" aria-label="Previous game slide">
-                  <i className="fa-solid fa-angle-left text-white" />
-                </a>
-              </div>
-            </div>
           </div>
         </div>
       </div>

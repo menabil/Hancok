@@ -175,7 +175,7 @@ export const Footer = () => {
                   <div key={src} className="w-[32%]">
                     <Image
                       src={src}
-                      alt="gallery"
+                      alt="Hancok gaming community gallery"
                       width={102}
                       height={102}
                       className="block w-full transition-transform duration-300 hover:scale-[1.13]"
@@ -188,7 +188,7 @@ export const Footer = () => {
                   <div key={src} className="w-[32%]">
                     <Image
                       src={src}
-                      alt="gallery"
+                      alt="Hancok gaming community gallery"
                       width={102}
                       height={102}
                       className="block w-full transition-transform duration-300 hover:scale-[1.13]"
