@@ -12,7 +12,7 @@ export const Banner = () => {
   return (
     <section
       id="banner"
-      className="relative bg-ink-950 pb-[60px] pt-[180px] md:pt-[240px] lg:pb-[100px] lg:pt-[340px]"
+      className="relative bg-ink-950 pb-[50px] pt-[120px] md:pt-[170px] lg:pb-[80px] lg:pt-[230px]"
     >
       <Image
         src="/images/banner.png"
@@ -45,17 +45,15 @@ export const Banner = () => {
           </a>
         </div>
 
-        <div className="mt-[120px] flex gap-[10px] md:mt-[200px] lg:mt-[300px]">
+        <div className="mt-[80px] flex gap-[20px] md:mt-[130px] lg:mt-[190px]">
           {socials.map((s) => (
             <a
               key={s.icon}
               href={s.href}
               aria-label={`Hancok on ${s.name}`}
-              className="px-[5px] text-[20px] text-black transition duration-300 hover:text-brand"
+              className="flex h-[35px] w-[35px] items-center justify-center rounded-full bg-white text-[20px] text-black transition duration-300 hover:text-brand"
             >
-              <i
-                className={`fa-brands ${s.icon} flex h-[35px] w-[35px] items-center justify-center rounded-full bg-white`}
-              />
+              <i className={`fa-brands ${s.icon}`} />
             </a>
           ))}
         </div>

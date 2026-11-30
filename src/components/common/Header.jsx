@@ -76,7 +76,7 @@ export const Header = () => {
       >
       <div className="mx-auto w-full max-w-[1320px] px-[15px] xl:px-0">
         <div className="flex items-center justify-between lg:justify-start">
-          <div className="w-[130px] lg:w-[13%]">
+          <div className="w-[170px] lg:w-[18%]">
             <Link href="/" onClick={closeMenu}>
               <Image
                 src="/images/logo.png"
@@ -89,7 +89,7 @@ export const Header = () => {
             </Link>
           </div>
 
-          <nav className="hidden lg:block lg:w-[57%]">
+          <nav className="hidden lg:block lg:w-[52%]">
             <ul className="flex">
               {siteConfig.navLinks.map((item) => (
                 <li key={item.label}>
@@ -105,6 +105,14 @@ export const Header = () => {
           </nav>
 
           <div className="hidden text-right lg:block lg:w-[30%]">
+            <button
+              type="button"
+              aria-label="Language"
+              className="px-[10px] text-[16px] text-white transition-colors duration-300 hover:text-brand"
+            >
+              <i className="fa-solid fa-globe" />
+            </button>
+
             {user ? (
               <button
                 type="button"
@@ -179,6 +187,13 @@ export const Header = () => {
           </ul>
           <div className="px-[15px] py-[15px]">
             <div className="flex items-center gap-[20px]">
+              <button
+                type="button"
+                aria-label="Language"
+                className="text-[16px] text-white hover:text-brand"
+              >
+                <i className="fa-solid fa-globe" />
+              </button>
               {user ? (
                 <button
                   type="button"

@@ -36,7 +36,7 @@ export const Sale = () => {
                   type="button"
                   onClick={() => addToCart(product)}
                   aria-label={`Add ${product.title} to cart`}
-                  className="invisible absolute right-[10px] top-[15px] rounded-full border-2 border-white bg-ink-800 p-[4px] text-white opacity-0 transition group-hover:visible group-hover:opacity-100"
+                  className="invisible absolute right-[10px] top-[15px] flex h-[36px] w-[36px] cursor-pointer items-center justify-center rounded-full border-2 border-white bg-ink-800 text-[15px] text-white opacity-0 transition duration-300 group-hover:visible group-hover:opacity-100 hover:scale-110 hover:border-brand hover:bg-brand"
                 >
                   <i className="fa-solid fa-plus" />
                 </button>
