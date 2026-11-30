@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/constants/site";
 
@@ -18,7 +19,14 @@ export const Header = () => {
         <div className="flex items-center justify-between lg:justify-start">
           <div className="w-[130px] lg:w-[13%]">
             <Link href="/" onClick={closeMenu}>
-              <img src="/images/logo.png" alt="Hancok" className="w-full" />
+              <Image
+                src="/images/logo.png"
+                alt="Hancok"
+                width={125}
+                height={42}
+                priority
+                className="w-full"
+              />
             </Link>
           </div>
 

@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 
 const socials = [
@@ -55,7 +56,12 @@ export const Footer = () => {
           {/* footer items */}
           <div className="flex flex-col gap-[40px] lg:flex-row lg:justify-between lg:gap-0">
             <div className="w-full lg:w-[40%]">
-              <img src="/images/logo.png" alt="Hancok" />
+              <Image
+                src="/images/logo.png"
+                alt="Hancok"
+                width={125}
+                height={42}
+              />
               <p className="w-full max-w-[420px] pb-[60px] pt-[30px] font-oswald text-[16px] leading-[24px] text-muted">
                 Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nam
                 vero officiis rem consectetur sunt cupiditate eius obcaecati,
@@ -98,9 +104,11 @@ export const Footer = () => {
               <div className="flex justify-between">
                 {gallery.slice(0, 3).map((src) => (
                   <div key={src} className="w-[32%]">
-                    <img
+                    <Image
                       src={src}
                       alt="gallery"
+                      width={102}
+                      height={102}
                       className="block w-full transition-transform duration-300 hover:scale-[1.13]"
                     />
                   </div>
@@ -109,9 +117,11 @@ export const Footer = () => {
               <div className="mt-[8px] flex justify-between">
                 {gallery.slice(3, 6).map((src) => (
                   <div key={src} className="w-[32%]">
-                    <img
+                    <Image
                       src={src}
                       alt="gallery"
+                      width={102}
+                      height={102}
                       className="block w-full transition-transform duration-300 hover:scale-[1.13]"
                     />
                   </div>

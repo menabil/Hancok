@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 
 const socials = [
   { icon: "fa-facebook-f", href: "#" },
@@ -11,9 +12,18 @@ export const Banner = () => {
   return (
     <section
       id="banner"
-      className="bg-[url('/images/banner%202.png')] bg-cover bg-center bg-no-repeat pb-[60px] pt-[180px] md:pt-[240px] lg:pb-[100px] lg:pt-[340px]"
+      className="relative bg-ink-950 pb-[60px] pt-[180px] md:pt-[240px] lg:pb-[100px] lg:pt-[340px]"
     >
-      <div className="mx-auto w-full max-w-[1320px] px-[15px] xl:px-0">
+      <Image
+        src="/images/banner 2.png"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-center"
+      />
+
+      <div className="relative z-10 mx-auto w-full max-w-[1320px] px-[15px] xl:px-0">
         <div className="font-oswald text-white">
           <h3 className="text-[20px] font-normal uppercase leading-[30px] tracking-[0.2em] lg:text-[27px] lg:leading-[40px]">
             LIFE TIME

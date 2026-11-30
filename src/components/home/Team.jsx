@@ -1,10 +1,11 @@
 import React from "react";
+import Image from "next/image";
 
 const teams = [
-  { img: "/images/team-1 1.png", name: "Paladins" },
-  { img: "/images/team-2 1.png", name: "CS:GO" },
-  { img: "/images/team-3 1.png", name: "DOTA 2" },
-  { img: "/images/team-4 1.png", name: "VALORANT" },
+  { img: "/images/team-1 1.png", width: 650, height: 429, name: "Paladins" },
+  { img: "/images/team-2 1.png", width: 650, height: 429, name: "CS:GO" },
+  { img: "/images/team-3 1.png", width: 650, height: 429, name: "DOTA 2" },
+  { img: "/images/team-4 1.png", width: 650, height: 429, name: "VALORANT" },
 ];
 
 const socials = ["fa-facebook-f", "fa-linkedin-in", "fa-twitter"];
@@ -27,7 +28,13 @@ export const Team = () => {
           >
             {row.map((team) => (
               <div key={team.name} className="group relative w-full lg:w-[49%]">
-                <img src={team.img} alt={team.name} className="block w-full" />
+                <Image
+                  src={team.img}
+                  alt={team.name}
+                  width={team.width}
+                  height={team.height}
+                  className="block w-full"
+                />
 
                 <div className="absolute bottom-0 w-full bg-[rgba(37,36,36,0.3)] p-[30px] transition duration-500 group-hover:invisible group-hover:opacity-0">
                   <h4 className="font-barlow text-[30px] font-semibold text-white">

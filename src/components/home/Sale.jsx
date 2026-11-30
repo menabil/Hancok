@@ -1,23 +1,32 @@
 import React from "react";
+import Image from "next/image";
 
 const products = [
   {
     img: "/images/sale1 1.png",
+    width: 315,
+    height: 430,
     title: "Horizon Zero Dawn™ Complet...",
     studio: "Guerrilla Games",
   },
   {
     img: "/images/sale3 1.png",
+    width: 315,
+    height: 430,
     title: "Disciples: Liberation",
     studio: "Frima Studio",
   },
   {
     img: "/images/sale4 1.png",
+    width: 315,
+    height: 430,
     title: "Horizon Zero Dawn™ Complet...",
     studio: "Guerrilla Games",
   },
   {
     img: "/images/sale5 1.png",
+    width: 315,
+    height: 430,
     title: "Industries of Titan",
     studio: "Brace Yourself Games",
   },
@@ -38,9 +47,11 @@ export const Sale = () => {
           {products.map((product) => (
             <div key={product.img} className="group">
               <div className="relative transition-transform duration-300 group-hover:scale-[1.03]">
-                <img
+                <Image
                   src={product.img}
                   alt={product.title}
+                  width={product.width}
+                  height={product.height}
                   className="w-full lg:w-auto"
                 />
                 <a
@@ -96,9 +107,11 @@ export const Sale = () => {
               </div>
             </div>
             <div>
-              <img
+              <Image
                 src="/images/slide-img.png"
                 alt="Hancok catalog"
+                width={426}
+                height={370}
                 className="w-full transition-transform duration-300 hover:scale-[1.03] lg:w-auto"
               />
             </div>

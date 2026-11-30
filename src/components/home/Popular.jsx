@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 
 export const Popular = () => {
   return (
@@ -6,9 +7,11 @@ export const Popular = () => {
       <div className="mx-auto w-full max-w-[1320px] px-[15px] xl:px-0">
         <div className="flex flex-col gap-[30px] lg:flex-row lg:justify-between lg:gap-0">
           <div className="pt-[20px]">
-            <img
+            <Image
               src="/images/violant.png"
               alt="violant"
+              width={651}
+              height={564}
               className="w-full lg:w-auto"
             />
           </div>
@@ -18,9 +21,11 @@ export const Popular = () => {
               POPULAR GAMES AROUND THE <br />
               WORLD
             </h3>
-            <img
+            <Image
               src="/images/trend-games3 1.png"
               alt="trend games"
+              width={651}
+              height={400}
               className="w-full lg:w-auto"
             />
 

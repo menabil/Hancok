@@ -1,10 +1,11 @@
 import React from "react";
+import Image from "next/image";
 
 const items = [
-  { img: "/images/gampad.png", name: "Gaming Controller" },
-  { img: "/images/keyboard.png", name: "Gaming Keyboard" },
-  { img: "/images/monitor.png", name: "Gaming Monitor" },
-  { img: "/images/gampad.png", name: "Gaming Controller" },
+  { img: "/images/gampad.png", width: 240, height: 240, name: "Gaming Controller" },
+  { img: "/images/keyboard.png", width: 250, height: 250, name: "Gaming Keyboard" },
+  { img: "/images/monitor.png", width: 250, height: 250, name: "Gaming Monitor" },
+  { img: "/images/gampad.png", width: 240, height: 240, name: "Gaming Controller" },
 ];
 
 export const Accessories = () => {
@@ -34,9 +35,11 @@ export const Accessories = () => {
               <h4 className="text-[40px] font-medium leading-[60px] text-white">
                 $95
               </h4>
-              <img
+              <Image
                 src={item.img}
                 alt={item.name}
+                width={item.width}
+                height={item.height}
                 className="mx-auto pb-[45px] pt-[10px] transition-transform duration-300 hover:scale-[1.03]"
               />
               <h5 className="text-[25px] font-semibold leading-[37px] text-white">

@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 
 const features = [
   "World Bigghest Community & Gaming Server",
@@ -10,10 +11,10 @@ const features = [
 ];
 
 const stats = [
-  { img: "/images/counter1.png", label: "Community Earning" },
-  { img: "/images/counter1 (1).png", label: "Total Member" },
-  { img: "/images/counter1 (2).png", label: "Streams Complete" },
-  { img: "/images/counter1 (3).png", label: "Total Sponsers" },
+  { img: "/images/counter1.png", width: 110, height: 72, label: "Community Earning" },
+  { img: "/images/counter1 (1).png", width: 95, height: 72, label: "Total Member" },
+  { img: "/images/counter1 (2).png", width: 117, height: 72, label: "Streams Complete" },
+  { img: "/images/counter1 (3).png", width: 102, height: 72, label: "Total Sponsers" },
 ];
 
 export const About = () => {
@@ -28,9 +29,11 @@ export const About = () => {
 
         <div className="flex flex-col gap-[40px] pb-[50px] pt-[55px] lg:flex-row lg:gap-0">
           <div className="relative w-full pt-[10px] lg:w-[60%] lg:before:absolute lg:before:left-0 lg:before:top-0 lg:before:h-[10px] lg:before:w-[170px] lg:before:bg-brand lg:before:content-[''] lg:after:absolute lg:after:left-[-10px] lg:after:top-0 lg:after:h-[170px] lg:after:w-[10px] lg:after:bg-brand lg:after:content-['']">
-            <img
+            <Image
               src="/images/image 1.png"
               alt="Hancok community"
+              width={700}
+              height={400}
               className="w-full lg:w-auto"
             />
           </div>
@@ -69,7 +72,13 @@ export const About = () => {
               key={stat.label}
               className="w-full rounded-bl-[60px] rounded-tr-[60px] bg-ink-800 pb-[35px] pt-[25px] text-center font-oswald text-white hover:shadow-[0px_0px_30px_5px_rgba(255,70,86,0.6)] lg:w-[23%]"
             >
-              <img src={stat.img} alt={stat.label} className="mx-auto" />
+              <Image
+                src={stat.img}
+                alt={stat.label}
+                width={stat.width}
+                height={stat.height}
+                className="mx-auto"
+              />
               <p className="pt-[12px]">{stat.label}</p>
             </div>
           ))}
