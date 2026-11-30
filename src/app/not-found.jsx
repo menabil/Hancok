@@ -4,13 +4,15 @@ import { Button } from "@/components/ui/Button";
 
 export default function NotFound() {
   return (
-    <div className="flex flex-1 items-center justify-center py-20">
-      <Container className="text-center max-w-md">
-        <p className="text-base font-semibold text-blue-600 dark:text-blue-400">404</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
+    <div className="flex min-h-[70vh] flex-1 items-center justify-center px-[15px] py-[120px]">
+      <Container className="max-w-md text-center">
+        <p className="font-barlow text-[80px] font-semibold uppercase leading-none text-brand">
+          404
+        </p>
+        <h1 className="mt-4 text-[30px] font-semibold uppercase leading-[38px] tracking-[2px] text-white">
           Page not found
         </h1>
-        <p className="mt-4 text-base text-gray-600 dark:text-gray-400">
+        <p className="mt-4 text-[16px] leading-[26px] text-muted">
           The page you are looking for does not exist.
         </p>
         <div className="mt-8 flex justify-center">
