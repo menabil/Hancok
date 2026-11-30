@@ -5,6 +5,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/constants/site";
 import { useCart } from "@/components/common/CartProvider";
+import { useSession } from "@/components/common/SessionProvider";
+import { SearchOverlay } from "@/components/common/SearchOverlay";
+import { SignInModal } from "@/components/common/SignInModal";
+
+const languages = [
+  { code: "en", label: "English" },
+  { code: "bn", label: "বাংলা" },
+];
 
 const sectionIds = [
   "banner",
@@ -19,9 +27,16 @@ const sectionIds = [
 export const Header = () => {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("/");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [signInOpen, setSignInOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
   const { count, openCart } = useCart();
+  const { user, signOut, locale, setLocale } = useSession();
 
-  const closeMenu = () => setOpen(false);
+  const closeMenu = () => {
+    setOpen(false);
+    setLangOpen(false);
+  };
 
   useEffect(() => {
     const sections = sectionIds
@@ -52,10 +67,11 @@ export const Header = () => {
     }`;
 
   return (
-    <header
-      id="head"
-      className="fixed left-0 top-0 z-50 w-full py-[15px] lg:py-[25px]"
-    >
+    <>
+      <header
+        id="head"
+        className="fixed left-0 top-0 z-50 w-full py-[15px] lg:py-[25px]"
+      >
       <div className="mx-auto w-full max-w-[1320px] px-[15px] xl:px-0">
         <div className="flex items-center justify-between lg:justify-start">
           <div className="w-[130px] lg:w-[13%]">
@@ -87,26 +103,67 @@ export const Header = () => {
           </nav>
 
           <div className="hidden text-right lg:block lg:w-[30%]">
-            <Link
-              href="#"
-              aria-label="Select language"
-              className="px-[10px] text-[16px] text-white transition-colors duration-300 hover:text-brand"
-            >
-              <i className="fa-solid fa-globe" />
-            </Link>
-            <Link
-              href="#"
-              className="px-[10px] text-[16px] text-white transition-colors duration-300 hover:text-brand"
-            >
-              <i className="fa-solid fa-right-from-bracket" /> Sign In
-            </Link>
-            <Link
-              href="#"
+            <div className="relative inline-block">
+              <button
+                type="button"
+                onClick={() => setLangOpen((value) => !value)}
+                aria-label="Select language"
+                aria-expanded={langOpen}
+                className="px-[10px] text-[16px] uppercase text-white transition-colors duration-300 hover:text-brand"
+              >
+                <i className="fa-solid fa-globe" />
+                <span className="ml-[4px] text-[13px]">{locale}</span>
+              </button>
+              {langOpen && (
+                <ul className="absolute right-0 top-full z-50 mt-[10px] w-[130px] bg-ink-900 py-[5px] shadow-lg">
+                  {languages.map((language) => (
+                    <li key={language.code}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setLocale(language.code);
+                          setLangOpen(false);
+                        }}
+                        className={`block w-full px-[15px] py-[8px] text-left font-oswald text-[15px] transition-colors hover:text-brand ${
+                          locale === language.code ? "text-brand" : "text-white"
+                        }`}
+                      >
+                        {language.label}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            {user ? (
+              <button
+                type="button"
+                onClick={signOut}
+                aria-label={`Sign out ${user.name}`}
+                className="max-w-[140px] truncate px-[10px] text-[16px] text-white transition-colors duration-300 hover:text-brand"
+              >
+                <i className="fa-solid fa-right-from-bracket" /> {user.name}
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setSignInOpen(true)}
+                className="px-[10px] text-[16px] text-white transition-colors duration-300 hover:text-brand"
+              >
+                <i className="fa-solid fa-right-from-bracket" /> Sign In
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
               aria-label="Search"
               className="px-[10px] text-[16px] text-white transition-colors duration-300 hover:text-brand"
             >
               <i className="fa-solid fa-magnifying-glass" />
-            </Link>
+            </button>
+
             <button
               type="button"
               onClick={openCart}
@@ -151,47 +208,92 @@ export const Header = () => {
               </li>
             ))}
           </ul>
-          <div className="flex items-center gap-[20px] px-[15px] py-[15px]">
-            <Link
-              href="#"
-              onClick={closeMenu}
-              aria-label="Select language"
-              className="text-[16px] text-white hover:text-brand"
-            >
-              <i className="fa-solid fa-globe" />
-            </Link>
-            <Link
-              href="#"
-              onClick={closeMenu}
-              className="text-[16px] text-white hover:text-brand"
-            >
-              <i className="fa-solid fa-right-from-bracket" /> Sign In
-            </Link>
-            <Link
-              href="#"
-              onClick={closeMenu}
-              aria-label="Search"
-              className="text-[16px] text-white hover:text-brand"
-            >
-              <i className="fa-solid fa-magnifying-glass" />
-            </Link>
-            <button
-              type="button"
-              onClick={() => {
-                closeMenu();
-                openCart();
-              }}
-              aria-label={`Cart, ${count} item${count === 1 ? "" : "s"}`}
-              className="relative text-[16px] text-white hover:text-brand"
-            >
-              <i className="fa-solid fa-cart-shopping" />
-              <span className="absolute right-[-10px] top-[-6px] min-w-[16px] rounded-full bg-brand px-[4px] text-center font-oswald text-[11px] leading-[16px] text-white">
-                {count}
-              </span>
-            </button>
+          <div className="px-[15px] py-[15px]">
+            <div className="flex items-center gap-[20px]">
+              <button
+                type="button"
+                onClick={() => setLangOpen((value) => !value)}
+                aria-label="Select language"
+                aria-expanded={langOpen}
+                className="text-[16px] uppercase text-white hover:text-brand"
+              >
+                <i className="fa-solid fa-globe" /> {locale}
+              </button>
+              {user ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    signOut();
+                    closeMenu();
+                  }}
+                  aria-label={`Sign out ${user.name}`}
+                  className="text-[16px] text-white hover:text-brand"
+                >
+                  <i className="fa-solid fa-right-from-bracket" /> {user.name}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    closeMenu();
+                    setSignInOpen(true);
+                  }}
+                  className="text-[16px] text-white hover:text-brand"
+                >
+                  <i className="fa-solid fa-right-from-bracket" /> Sign In
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  closeMenu();
+                  setSearchOpen(true);
+                }}
+                aria-label="Search"
+                className="text-[16px] text-white hover:text-brand"
+              >
+                <i className="fa-solid fa-magnifying-glass" />
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  closeMenu();
+                  openCart();
+                }}
+                aria-label={`Cart, ${count} item${count === 1 ? "" : "s"}`}
+                className="relative text-[16px] text-white hover:text-brand"
+              >
+                <i className="fa-solid fa-cart-shopping" />
+                <span className="absolute right-[-10px] top-[-6px] min-w-[16px] rounded-full bg-brand px-[4px] text-center font-oswald text-[11px] leading-[16px] text-white">
+                  {count}
+                </span>
+              </button>
+            </div>
+            {langOpen && (
+              <div className="mt-[10px] flex gap-[15px]">
+                {languages.map((language) => (
+                  <button
+                    key={language.code}
+                    type="button"
+                    onClick={() => {
+                      setLocale(language.code);
+                      setLangOpen(false);
+                    }}
+                    className={`font-oswald text-[15px] transition-colors hover:text-brand ${
+                      locale === language.code ? "text-brand" : "text-[#ddd]"
+                    }`}
+                  >
+                    {language.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </nav>
       </div>
-    </header>
+      </header>
+      {searchOpen && <SearchOverlay onClose={() => setSearchOpen(false)} />}
+      {signInOpen && <SignInModal onClose={() => setSignInOpen(false)} />}
+    </>
   );
 };

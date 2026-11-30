@@ -2,6 +2,7 @@ import { Oswald, Barlow_Condensed } from "next/font/google";
 import { Header } from "@/components/common/Header";
 import { Footer } from "@/components/common/Footer";
 import { CartProvider } from "@/components/common/CartProvider";
+import { SessionProvider } from "@/components/common/SessionProvider";
 import { CartDrawer } from "@/components/common/CartDrawer";
 import { siteConfig } from "@/constants/site";
 import "./globals.css";
@@ -63,12 +64,14 @@ export default function RootLayout({ children }) {
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
           precedence="default"
         />
-        <CartProvider>
-          <Header />
-          <main>{children}</main>
-          <Footer />
-          <CartDrawer />
-        </CartProvider>
+        <SessionProvider>
+          <CartProvider>
+            <Header />
+            <main>{children}</main>
+            <Footer />
+            <CartDrawer />
+          </CartProvider>
+        </SessionProvider>
       </body>
     </html>
   );
