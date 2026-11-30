@@ -1,5 +1,8 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
+import { useCart } from "@/components/common/CartProvider";
 
 const products = [
   {
@@ -33,6 +36,8 @@ const products = [
 ];
 
 export const Sale = () => {
+  const { addToCart } = useCart();
+
   return (
     <section id="sale" className="bg-ink-900 py-[90px]">
       <div className="mx-auto w-full max-w-[1320px] px-[15px] xl:px-0">
@@ -54,13 +59,14 @@ export const Sale = () => {
                   height={product.height}
                   className="w-full lg:w-auto"
                 />
-                <a
-                  href="#"
+                <button
+                  type="button"
+                  onClick={() => addToCart(product)}
                   aria-label={`Add ${product.title} to cart`}
                   className="invisible absolute right-[10px] top-[15px] rounded-full border-2 border-white bg-ink-800 p-[4px] text-white opacity-0 transition group-hover:visible group-hover:opacity-100"
                 >
                   <i className="fa-solid fa-plus" />
-                </a>
+                </button>
               </div>
               <h3 className="mt-[20px] font-barlow text-[22px] font-semibold text-white">
                 {product.title}

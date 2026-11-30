@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/constants/site";
+import { useCart } from "@/components/common/CartProvider";
 
 const sectionIds = [
   "banner",
@@ -18,6 +19,7 @@ const sectionIds = [
 export const Header = () => {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("/");
+  const { count } = useCart();
 
   const closeMenu = () => setOpen(false);
 
@@ -105,6 +107,16 @@ export const Header = () => {
             >
               <i className="fa-solid fa-magnifying-glass" />
             </Link>
+            <Link
+              href="#"
+              aria-label={`Cart, ${count} item${count === 1 ? "" : "s"}`}
+              className="relative px-[10px] text-[16px] text-white transition-colors duration-300 hover:text-brand"
+            >
+              <i className="fa-solid fa-cart-shopping" />
+              <span className="absolute right-0 top-[-6px] min-w-[16px] rounded-full bg-brand px-[4px] text-center font-oswald text-[11px] leading-[16px] text-white">
+                {count}
+              </span>
+            </Link>
           </div>
 
           <button
@@ -161,6 +173,17 @@ export const Header = () => {
               className="text-[16px] text-white hover:text-brand"
             >
               <i className="fa-solid fa-magnifying-glass" />
+            </Link>
+            <Link
+              href="#"
+              onClick={closeMenu}
+              aria-label={`Cart, ${count} item${count === 1 ? "" : "s"}`}
+              className="relative text-[16px] text-white hover:text-brand"
+            >
+              <i className="fa-solid fa-cart-shopping" />
+              <span className="absolute right-[-10px] top-[-6px] min-w-[16px] rounded-full bg-brand px-[4px] text-center font-oswald text-[11px] leading-[16px] text-white">
+                {count}
+              </span>
             </Link>
           </div>
         </nav>
