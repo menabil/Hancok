@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Hancok brand palette */
+  --color-brand: #ff4655;
+  --color-ink-950: #121212;
+  --color-ink-900: #191919;
+  --color-ink-800: #212121;
+  --color-muted: #666666;
+
+  /* Typography */
+  --font-oswald: var(--font-oswald);
+  --font-barlow: var(--font-barlow-condensed);
+  --font-sans: var(--font-oswald);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-ink-950);
+    font-family: var(--font-oswald), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  a {
+    display: inline-block;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p {
+    line-height: 0.8;
+  }
+}
