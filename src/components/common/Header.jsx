@@ -1,14 +1,53 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/constants/site";
 
+const sectionIds = [
+  "banner",
+  "about",
+  "live",
+  "sale",
+  "team",
+  "qna",
+  "footer",
+];
+
 export const Header = () => {
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("/");
 
   const closeMenu = () => setOpen(false);
+
+  useEffect(() => {
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActive(
+              entry.target.id === "banner" ? "/" : `#${entry.target.id}`,
+            );
+          }
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px", threshold: 0 },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  const linkClass = (href) =>
+    `px-[15px] text-[16px] font-normal transition-colors duration-300 hover:text-brand ${
+      active === href ? "text-brand" : "text-[#ddd]"
+    }`;
 
   return (
     <header
@@ -36,7 +75,7 @@ export const Header = () => {
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="px-[15px] text-[16px] font-normal text-[#ddd] transition-colors duration-300 hover:text-brand"
+                    className={linkClass(item.href)}
                   >
                     {item.label}
                   </Link>
@@ -88,7 +127,9 @@ export const Header = () => {
                 <Link
                   href={item.href}
                   onClick={closeMenu}
-                  className="block border-b border-white/10 px-[15px] py-[12px] text-[16px] text-[#ddd] transition-colors duration-300 hover:text-brand"
+                  className={`block border-b border-white/10 px-[15px] py-[12px] text-[16px] transition-colors duration-300 hover:text-brand ${
+                    active === item.href ? "text-brand" : "text-[#ddd]"
+                  }`}
                 >
                   {item.label}
                 </Link>

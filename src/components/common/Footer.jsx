@@ -9,8 +9,24 @@ const socials = [
 ];
 
 const linkColumn = [
-  { title: "LINKS", items: ["Home", "About", "Tournament", "Contact"] },
-  { title: "TEAMS", items: ["PALADINS", "CS:GO", "DOTA 2", "VALORANT"] },
+  {
+    title: "LINKS",
+    items: [
+      { label: "Home", href: "/" },
+      { label: "About", href: "#about" },
+      { label: "Tournament", href: "#live" },
+      { label: "Contact", href: "#footer" },
+    ],
+  },
+  {
+    title: "TEAMS",
+    items: [
+      { label: "PALADINS", href: "#team" },
+      { label: "CS:GO", href: "#team" },
+      { label: "DOTA 2", href: "#team" },
+      { label: "VALORANT", href: "#team" },
+    ],
+  },
 ];
 
 const gallery = [
@@ -87,11 +103,11 @@ export const Footer = () => {
                 </h3>
                 {col.items.map((item) => (
                   <Link
-                    key={item}
-                    href="#"
+                    key={item.label}
+                    href={item.href}
                     className="block pb-[30px] font-oswald text-[16px] text-muted hover:text-brand"
                   >
-                    {item}
+                    {item.label}
                   </Link>
                 ))}
               </div>
