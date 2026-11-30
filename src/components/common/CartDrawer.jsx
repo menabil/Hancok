@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { useCart } from "@/components/common/CartProvider";
@@ -17,13 +17,35 @@ export const CartDrawer = () => {
     increaseQty,
     decreaseQty,
     removeFromCart,
+    placeOrder,
   } = useCart();
+
+  const [step, setStep] = useState("cart");
+  const [order, setOrder] = useState(null);
+
+  const handleClose = () => {
+    closeCart();
+    setStep("cart");
+    setOrder(null);
+  };
+
+  const handlePlaceOrder = () => {
+    const placed = placeOrder();
+    if (placed) {
+      setOrder(placed);
+      setStep("done");
+    }
+  };
 
   useEffect(() => {
     if (!isOpen) return;
 
     const handleKeyDown = (event) => {
-      if (event.key === "Escape") closeCart();
+      if (event.key === "Escape") {
+        closeCart();
+        setStep("cart");
+        setOrder(null);
+      }
     };
 
     document.addEventListener("keydown", handleKeyDown);
@@ -41,7 +63,7 @@ export const CartDrawer = () => {
       aria-hidden={!isOpen}
     >
       <div
-        onClick={closeCart}
+        onClick={handleClose}
         className={`absolute inset-0 bg-black/60 transition-opacity duration-300 ${
           isOpen ? "opacity-100" : "opacity-0"
         }`}
@@ -57,11 +79,19 @@ export const CartDrawer = () => {
       >
         <div className="flex items-center justify-between border-b border-white/10 px-[20px] py-[20px]">
           <h2 className="font-barlow text-[22px] font-semibold uppercase tracking-[2px] text-white">
-            Your Cart <span className="text-brand">({count})</span>
+            {step === "done" ? (
+              "Order Confirmed"
+            ) : step === "checkout" ? (
+              "Checkout"
+            ) : (
+              <>
+                Your Cart <span className="text-brand">({count})</span>
+              </>
+            )}
           </h2>
           <button
             type="button"
-            onClick={closeCart}
+            onClick={handleClose}
             aria-label="Close cart"
             className="text-[20px] text-white transition-colors duration-300 hover:text-brand"
           >
@@ -70,13 +100,46 @@ export const CartDrawer = () => {
         </div>
 
         <div className="flex-1 overflow-y-auto px-[20px] py-[20px]">
-          {items.length === 0 ? (
+          {step === "done" && order ? (
+            <div className="flex h-full flex-col items-center justify-center text-center">
+              <i className="fa-solid fa-circle-check mb-[15px] text-[48px] text-brand" />
+              <h3 className="font-barlow text-[20px] font-semibold uppercase tracking-[1px] text-white">
+                Thank you!
+              </h3>
+              <p className="py-[10px] font-oswald text-[15px] text-muted">
+                Your order has been placed successfully.
+              </p>
+              <p className="font-oswald text-[14px] text-white">
+                Order ID: <span className="text-brand">{order.id}</span>
+              </p>
+              <p className="pt-[5px] font-oswald text-[14px] text-white">
+                Total: {formatPrice(order.total)}
+              </p>
+            </div>
+          ) : items.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center">
               <i className="fa-solid fa-cart-shopping mb-[15px] text-[40px] text-muted" />
               <p className="font-oswald text-[16px] text-muted">
                 Your cart is empty.
               </p>
             </div>
+          ) : step === "checkout" ? (
+            <ul className="space-y-[12px]">
+              {items.map((item) => (
+                <li
+                  key={item.id}
+                  className="flex items-center justify-between gap-[12px] border-b border-white/10 pb-[12px] font-oswald text-[15px]"
+                >
+                  <span className="flex-1 text-muted">
+                    {item.title}{" "}
+                    <span className="text-white">× {item.qty}</span>
+                  </span>
+                  <span className="text-white">
+                    {formatPrice((item.price ?? 0) * item.qty)}
+                  </span>
+                </li>
+              ))}
+            </ul>
           ) : (
             <ul className="space-y-[15px]">
               {items.map((item) => (
@@ -139,11 +202,36 @@ export const CartDrawer = () => {
         <div className="border-t border-white/10 px-[20px] py-[20px]">
           <div className="mb-[15px] flex items-center justify-between font-oswald text-[16px]">
             <span className="text-muted">Subtotal</span>
-            <span className="text-white">{formatPrice(total)}</span>
+            <span className="text-white">
+              {formatPrice(step === "done" && order ? order.total : total)}
+            </span>
           </div>
-          <Button className="w-full" disabled={items.length === 0}>
-            Checkout
-          </Button>
+
+          {step === "done" ? (
+            <Button className="w-full" onClick={handleClose}>
+              Continue Shopping
+            </Button>
+          ) : step === "checkout" ? (
+            <div className="flex gap-[10px]">
+              <Button
+                className="bg-ink-800 hover:bg-white hover:text-ink-950"
+                onClick={() => setStep("cart")}
+              >
+                Back
+              </Button>
+              <Button className="flex-1" onClick={handlePlaceOrder}>
+                Place Order
+              </Button>
+            </div>
+          ) : (
+            <Button
+              className="w-full"
+              disabled={items.length === 0}
+              onClick={() => setStep("checkout")}
+            >
+              Checkout
+            </Button>
+          )}
         </div>
       </aside>
     </div>

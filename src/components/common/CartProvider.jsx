@@ -9,6 +9,7 @@ import React, {
 } from "react";
 
 const STORAGE_KEY = "hancok:cart";
+const ORDERS_KEY = "hancok:orders";
 const EMPTY = [];
 
 let listeners = new Set();
@@ -113,6 +114,32 @@ export const CartProvider = ({ children }) => {
   const openCart = () => setIsOpen(true);
   const closeCart = () => setIsOpen(false);
 
+  const placeOrder = () => {
+    const current = getSnapshot();
+    if (!current.length) return null;
+
+    const order = {
+      id: `HNC-${Date.now()}`,
+      date: new Date().toISOString(),
+      items: current,
+      total: current.reduce(
+        (sum, item) => sum + (item.price ?? 0) * item.qty,
+        0,
+      ),
+    };
+
+    try {
+      const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+      orders.push(order);
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+    } catch {
+      /* localStorage may be unavailable */
+    }
+
+    setCart([]);
+    return order;
+  };
+
   const value = useMemo(
     () => ({
       items,
@@ -123,6 +150,7 @@ export const CartProvider = ({ children }) => {
       removeFromCart,
       increaseQty,
       decreaseQty,
+      placeOrder,
       openCart,
       closeCart,
     }),
