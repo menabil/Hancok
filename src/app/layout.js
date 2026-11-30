@@ -32,6 +32,20 @@ export const metadata = {
     siteName: siteConfig.name,
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/images/banner.png",
+        width: 1918,
+        height: 1080,
+        alt: `${siteConfig.name} — gaming community, tournaments & eSports`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.name,
+    description: siteConfig.description,
+    images: ["/images/banner.png"],
   },
 };
 
